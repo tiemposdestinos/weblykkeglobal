@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-obsidian: #071b33;
+  --color-national: #0f3d73;
+  --color-cerulean: #14508a;
+  --color-sapphire: #0b2c56;
+  --color-teal: #18a5b5;
+  --color-brass: #e0a324;
+  --color-ice: #e8f3fc;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #0d325e;
+    color: #f0f7ff;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  button, a {
+    cursor: pointer;
+  }
+}
+
+.blue-hero-bg {
+  background-color: #0f3d73;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    radial-gradient(ellipse at 85% 15%, rgba(34, 152, 209, 0.34), transparent 58%),
+    linear-gradient(135deg, #0b2b54 0%, #0f3d73 48%, #15538f 100%);
+  background-size: 44px 44px, 44px 44px, 100% 100%, 100% 100%;
+}
+
+.blue-cobalt-section {
+  background: linear-gradient(180deg, #113b6b 0%, #0e325c 100%);
+}
+
+.blue-azure-section {
+  background: linear-gradient(180deg, #164b80 0%, #113e6e 100%);
+}
+
+.blue-midnight-section {
+  background: linear-gradient(135deg, #071b34 0%, #0b2d55 60%, #0a425e 100%);
+}
+
+.blue-marine-section {
+  background: linear-gradient(180deg, #0f3866 0%, #0c2e57 100%);
+}
+
+.blue-cerulean-section {
+  background: linear-gradient(180deg, #15497d 0%, #103c6b 100%);
+}
+
+.logo-blend {
+  mix-blend-mode: multiply;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.editorial-dropcap::first-letter {
+  font-family: var(--font-serif);
+  font-size: 3.25rem;
+  font-weight: 600;
+  float: left;
+  line-height: 0.85;
+  padding-right: 0.55rem;
+  padding-top: 0.15rem;
+  color: #e0a324;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0b1f3a !important;
+  }
+}
