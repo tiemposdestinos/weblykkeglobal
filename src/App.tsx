@@ -25,7 +25,13 @@ import {
   OFFICIAL_LOGO_URL,
 } from './data/initialProjects';
 import { TRANSLATIONS } from './data/translations';
-import { ENTERPRISE_DIVISIONS, type PaidCourseItem } from './data/lykkeCatalog';
+import {
+  LOCALIZED_DIVISIONS,
+  NM_GALLERY_CAPTIONS,
+  PORTAL_TEXT,
+  type LocalizedCourse,
+} from './data/localizedCatalog';
+import { VIEWS_COPY } from './data/viewsCopy';
 import type {
   EquivalencyRequest,
   Lang,
@@ -147,6 +153,7 @@ export default function App() {
 
   useEffect(() => {
     window.localStorage.setItem(STORAGE_KEYS.lang, JSON.stringify(lang));
+    document.documentElement.lang = lang;
   }, [lang]);
   useEffect(() => {
     window.localStorage.setItem(STORAGE_KEYS.customProjects, JSON.stringify(customProjects));
@@ -170,6 +177,9 @@ export default function App() {
   }, []);
 
   const t = TRANSLATIONS[lang];
+  const tx = PORTAL_TEXT[lang];
+  const vx = VIEWS_COPY[lang];
+  const nmCaptions = NM_GALLERY_CAPTIONS[lang];
   const allProjects = useMemo(() => [...customProjects, ...INITIAL_PROJECTS], [customProjects]);
   const groupProperties = useMemo(() => allProjects.filter((p) => p.status !== 'for_sale'), [allProjects]);
   const acquirableSubdomains = useMemo(() => allProjects.filter((p) => p.status === 'for_sale'), [allProjects]);
@@ -178,7 +188,7 @@ export default function App() {
     [allProjects, activeSubsiteId]
   );
 
-  const openContact = (topic: string, actionType = 'Consulta General', title?: string, subtitle?: string) => {
+  const openContact = (topic: string, actionType: string = tx.contactBtn, title?: string, subtitle?: string) => {
     setContactState({ open: true, topic, actionType, title, subtitle });
   };
 
@@ -191,12 +201,12 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleBuyCourse = (course: PaidCourseItem) => {
+  const handleBuyCourse = (course: LocalizedCourse) => {
     openContact(
-      `${course.title} (${course.code}) — $${course.priceUsd} USD`,
-      'Comprar Curso Automatizado',
-      `Adquirir curso · $${course.priceUsd} USD`,
-      'Completa tus datos para recibir acceso inmediato a tu curso automatizado certificado.'
+      `${course.title[lang]} (${course.code}) — $${course.priceUsd} USD`,
+      tx.buyLabel,
+      `${tx.buyCourseTitle} · $${course.priceUsd} USD`,
+      tx.buyCourseSub
     );
   };
 
@@ -228,9 +238,7 @@ export default function App() {
                 <p className="font-serif text-xl font-bold text-white leading-tight">
                   Lykke Global Group
                 </p>
-                <p className="text-[11px] text-[#56C2D1]">
-                  Es nombre comercial y marca comercial de: Lykke Global Studio Professional Training &amp; Services Group LLC
-                </p>
+                <p className="text-[11px] text-[#56C2D1]">{tx.brandSub}</p>
               </div>
             </div>
 
@@ -254,14 +262,12 @@ export default function App() {
           <div className="grid items-center gap-7 lg:grid-cols-12">
             <div className="lg:col-span-6">
               <p className="text-xs font-semibold uppercase tracking-wider text-[#E0A324]">
-                New Mexico, USA · Internacional
+                {tx.heroKicker}
               </p>
               <h1 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-white leading-[1.1] sm:text-4xl">
                 {t.hero.headline}
               </h1>
-              <p className="mt-3 text-sm leading-relaxed text-sky-100/90">
-                Formación técnica y empresarial, certificaciones internacionales de calidad y lenguas (MCER A1–C2), firma electrónica B2 con código QR y divisiones comerciales globales desde un solo portal.
-              </p>
+              <p className="mt-3 text-sm leading-relaxed text-sky-100/90">{tx.heroBody}</p>
               <div className="mt-5 flex flex-wrap gap-2.5">
                 <a
                   href={LIVE_CAMPUS_URL}
@@ -269,7 +275,7 @@ export default function App() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-sm bg-[#E0A324] px-4 py-2.5 text-xs font-bold text-[#071B33] hover:bg-[#ebb642]"
                 >
-                  <span>Ingresar a la Plataforma</span>
+                  <span>{tx.enterPlatform}</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
                 <button
@@ -277,7 +283,7 @@ export default function App() {
                   onClick={() => handleSelectView('automated-courses')}
                   className="rounded-sm border border-[#56C2D1] bg-[#082447]/80 px-4 py-2.5 text-xs font-semibold text-[#56C2D1] hover:bg-[#56C2D1] hover:text-[#071B33]"
                 >
-                  Cursos Automatizados ($50–$100)
+                  {tx.autoCoursesShort}
                 </button>
               </div>
             </div>
@@ -285,13 +291,13 @@ export default function App() {
             <div className="lg:col-span-6">
               <ImageFrame
                 src={ASSET_IMAGES.hero}
-                alt="Estudiantes técnicos y de negocios en New Mexico, Estados Unidos"
+                alt={tx.heroPhotoAlt}
                 aspectClass="aspect-[16/9]"
                 fallbackLabel="Lykke Global · New Mexico, USA"
                 className="rounded-sm border border-sky-200/30 shadow-lg"
               />
               <p className="mt-1.5 text-[11px] font-serif italic text-sky-200/80">
-                Formación técnica y empresarial proyectada desde New Mexico, Estados Unidos.
+                {tx.heroPhotoCaption}
               </p>
             </div>
           </div>
@@ -304,8 +310,8 @@ export default function App() {
               className="rounded-sm border border-sky-200/20 bg-[#082447]/85 p-4 text-left hover:border-[#E0A324]"
             >
               <GraduationCap className="h-4 w-4 text-[#E0A324]" />
-              <p className="mt-2 font-serif text-base font-semibold text-white">Cursos desde $50 y $100</p>
-              <p className="mt-0.5 text-[11px] text-sky-200/80">Incluye Seguridad Ocupacional</p>
+              <p className="mt-2 font-serif text-base font-semibold text-white">{tx.h1Title}</p>
+              <p className="mt-0.5 text-[11px] text-sky-200/80">{tx.h1Sub}</p>
             </button>
 
             <button
@@ -314,8 +320,8 @@ export default function App() {
               className="rounded-sm border border-sky-200/20 bg-[#082447]/85 p-4 text-left hover:border-[#E0A324]"
             >
               <Award className="h-4 w-4 text-[#56C2D1]" />
-              <p className="mt-2 font-serif text-base font-semibold text-white">Veritas International Board</p>
-              <p className="mt-0.5 text-[11px] text-sky-200/80">Sello y certificación de calidad</p>
+              <p className="mt-2 font-serif text-base font-semibold text-white">{tx.h2Title}</p>
+              <p className="mt-0.5 text-[11px] text-sky-200/80">{tx.h2Sub}</p>
             </button>
 
             <button
@@ -324,8 +330,8 @@ export default function App() {
               className="rounded-sm border border-sky-200/20 bg-[#082447]/85 p-4 text-left hover:border-[#E0A324]"
             >
               <Globe className="h-4 w-4 text-[#E0A324]" />
-              <p className="mt-2 font-serif text-base font-semibold text-white">Veritas Lengues A1–C2</p>
-              <p className="mt-0.5 text-[11px] text-sky-200/80">Desde $150 (A–B1) / $200 (B2–C2)</p>
+              <p className="mt-2 font-serif text-base font-semibold text-white">{tx.h3Title}</p>
+              <p className="mt-0.5 text-[11px] text-sky-200/80">{tx.h3Sub}</p>
             </button>
 
             <button
@@ -334,8 +340,8 @@ export default function App() {
               className="rounded-sm border border-[#E0A324]/50 bg-[#082447]/90 p-4 text-left hover:border-[#E0A324]"
             >
               <FileSignature className="h-4 w-4 text-[#E0A324]" />
-              <p className="mt-2 font-serif text-base font-semibold text-white">Firma Electrónica</p>
-              <p className="mt-0.5 text-[11px] text-sky-200/80">B2, Código QR y Avanzada</p>
+              <p className="mt-2 font-serif text-base font-semibold text-white">{tx.h4Title}</p>
+              <p className="mt-0.5 text-[11px] text-sky-200/80">{tx.h4Sub}</p>
             </button>
           </div>
 
@@ -344,26 +350,27 @@ export default function App() {
             <div className="mb-4 flex items-center gap-2">
               <SunCrossMark size={20} />
               <h2 className="font-serif text-xl font-semibold text-white">
-                Identidad Empresarial · New Mexico, Estados Unidos
+                {tx.nmGalleryHeading}
               </h2>
             </div>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {NM_GALLERY_IMAGES.map((img) => (
-                <article
-                  key={img.src}
-                  className="overflow-hidden rounded-sm border border-sky-200/20 bg-[#071F3D]"
-                >
-                  <img
-                    src={img.src}
-                    alt={img.title}
-                    className="h-32 w-full object-cover"
-                  />
-                  <div className="p-2.5">
-                    <p className="text-xs font-semibold text-[#E0A324]">{img.title}</p>
-                    <p className="mt-0.5 text-[11px] leading-snug text-sky-100/80">{img.caption}</p>
-                  </div>
-                </article>
-              ))}
+              {NM_GALLERY_IMAGES.map((img, idx) => {
+                const cap = nmCaptions[idx] || { title: img.title, caption: img.caption };
+                return (
+                  <article
+                    key={img.src}
+                    className="overflow-hidden rounded-sm border border-sky-200/20 bg-[#071F3D]"
+                  >
+                    <img src={img.src} alt={cap.title} className="h-32 w-full object-cover" />
+                    <div className="p-2.5">
+                      <p className="text-xs font-semibold text-[#E0A324]">{cap.title}</p>
+                      <p className="mt-0.5 text-[11px] leading-snug text-sky-100/80">
+                        {cap.caption}
+                      </p>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -373,9 +380,10 @@ export default function App() {
     if (activeView === 'automated-courses') {
       return (
         <AutomatedCoursesView
+          lang={lang}
           initialSelectedId={viewParam}
           onBuyCourse={handleBuyCourse}
-          onAlliance={(topic) => openContact(topic, 'Añade alianza comercial para tu negocio')}
+          onAlliance={(topic) => openContact(topic, tx.allianceLabel)}
         />
       );
     }
@@ -383,6 +391,7 @@ export default function App() {
     if (activeView === 'veritas-languages') {
       return (
         <VeritasLanguagesView
+          lang={lang}
           onOrderExam={(topic, actionType) => openContact(topic, actionType)}
         />
       );
@@ -395,38 +404,17 @@ export default function App() {
             <CertificationSeal size={116} className="shrink-0 drop-shadow-md" />
             <div className="max-w-xl">
               <p className="text-xs font-semibold uppercase tracking-wider text-[#E0A324]">
-                Certificadora Internacional de Calidad
+                {vx.veritasQualityKicker}
               </p>
               <h1 className="mt-1 font-serif text-3xl font-semibold text-white">
                 Lykke Veritas International Board
               </h1>
-              <p className="mt-2 text-sm text-sky-100/85">
-                Acreditación de estándares de calidad, trazabilidad y excelencia operativa para empresas, instituciones educativas y comercios que desean destacar con nuestro sello oficial.
-              </p>
+              <p className="mt-2 text-sm text-sky-100/85">{vx.veritasQualityIntro}</p>
             </div>
           </div>
 
           <div className="mt-6 grid gap-4 md:grid-cols-3">
-            {[
-              {
-                title: 'Comprar Certificación de Calidad',
-                desc: 'Adquiere directamente la evaluación formal y derecho de uso del sello oficial Lykke Veritas International Board para tus instalaciones, servicios o productos.',
-                cta: 'Comprar',
-                action: 'Comprar Certificación de Calidad — Lykke Veritas International Board',
-              },
-              {
-                title: 'Inicia Proceso de Evaluación',
-                desc: 'Registra tu empresa para auditoría documental y operativa paso a paso con nuestro comité técnico evaluador.',
-                cta: 'Adquiere el servicio',
-                action: 'Iniciar Proceso de Evaluación — Lykke Veritas International Board',
-              },
-              {
-                title: 'Proceso Básico Internacional',
-                desc: '1) Solicitud y diagnóstico inicial → 2) Verificación documental y procesos → 3) Emisión del sello verificable con código QR por 2 años.',
-                cta: 'Añade alianza comercial para tu negocio',
-                action: 'Guía y Alianza de Calidad — Lykke Veritas International Board',
-              },
-            ].map((card) => (
+            {vx.veritasCards.map((card) => (
               <article
                 key={card.title}
                 className="flex flex-col justify-between rounded-sm border border-sky-200/20 bg-[#082447]/90 p-5"
@@ -451,21 +439,23 @@ export default function App() {
 
     if (activeView.startsWith('division:')) {
       const divId = activeView.replace('division:', '');
-      const div = ENTERPRISE_DIVISIONS.find((d) => d.id === divId) || ENTERPRISE_DIVISIONS[0];
+      const div = LOCALIZED_DIVISIONS.find((d) => d.id === divId) || LOCALIZED_DIVISIONS[0];
       return (
         <section className="blue-cobalt-section px-5 py-9 lg:px-8">
           <div className="rounded-sm border border-[#E0A324]/45 bg-[#082447]/95 p-7">
             <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#56C2D1]">
               <SunCrossMark size={18} />
-              <span>{div.badge}</span>
+              <span>{div.badge[lang]}</span>
             </div>
-            <h1 className="mt-2 font-serif text-3xl font-semibold text-white">{div.title}</h1>
-            <p className="mt-2 text-base font-medium text-[#E0A324]">{div.tagline}</p>
+            <h1 className="mt-2 font-serif text-3xl font-semibold text-white">
+              {div.title[lang]}
+            </h1>
+            <p className="mt-2 text-base font-medium text-[#E0A324]">{div.tagline[lang]}</p>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-sky-100/90">
-              {div.description}
+              {div.description[lang]}
             </p>
             <ul className="mt-5 space-y-2 border-t border-white/10 pt-4 text-xs text-sky-100">
-              {div.highlights.map((h) => (
+              {div.highlights[lang].map((h) => (
                 <li key={h} className="flex items-start gap-2">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#56C2D1]" />
                   <span>{h}</span>
@@ -475,19 +465,19 @@ export default function App() {
             <div className="mt-7 flex flex-wrap gap-3">
               <button
                 type="button"
-                onClick={() => openContact(div.title, div.primaryAction)}
+                onClick={() => openContact(div.title[lang], div.primaryAction[lang])}
                 className="inline-flex items-center gap-2 rounded-sm bg-[#E0A324] px-5 py-2.5 text-xs font-bold text-[#071B33] hover:bg-[#ebb642]"
               >
                 <ShoppingCart className="h-4 w-4" />
-                <span>{div.primaryAction}</span>
+                <span>{div.primaryAction[lang]}</span>
               </button>
               <button
                 type="button"
-                onClick={() => openContact(div.title, div.secondaryAction)}
+                onClick={() => openContact(div.title[lang], div.secondaryAction[lang])}
                 className="inline-flex items-center gap-2 rounded-sm border border-[#56C2D1] px-5 py-2.5 text-xs font-semibold text-[#56C2D1] hover:bg-[#56C2D1] hover:text-[#071B33]"
               >
                 <Handshake className="h-4 w-4" />
-                <span>{div.secondaryAction}</span>
+                <span>{div.secondaryAction[lang]}</span>
               </button>
             </div>
           </div>
@@ -500,26 +490,21 @@ export default function App() {
         viewParam === 'b2' || viewParam === 'qr' || viewParam === 'adv' ? viewParam : 'tech';
 
       const subTabs = [
-        { id: 'tech', label: 'Explicación técnica, respaldo y validez' },
-        { id: 'b2', label: 'Adquirir Firma Electrónica B2' },
-        { id: 'qr', label: 'Adquirir Firma Electrónica con QR' },
-        { id: 'adv', label: 'Adquirir Firma Electrónica Avanzada' },
+        { id: 'tech', label: vx.sigTabs.tech },
+        { id: 'b2', label: vx.sigTabs.b2 },
+        { id: 'qr', label: vx.sigTabs.qr },
+        { id: 'adv', label: vx.sigTabs.adv },
       ];
 
       return (
         <section className="blue-marine-section px-5 py-8 lg:px-8">
           <div className="border-b border-sky-200/20 pb-5">
             <p className="text-xs font-semibold uppercase tracking-wider text-[#E0A324]">
-              División de Seguridad y Respaldo Digital
+              {vx.sigKicker}
             </p>
-            <h1 className="mt-1 font-serif text-3xl font-semibold text-white">
-              Adquiere tu Firma Electrónica
-            </h1>
-            <p className="mt-2 max-w-2xl text-sm text-sky-100/85">
-              Emisión, respaldo criptográfico, código QR verificable y custodia internacional al precio más competitivo del mercado.
-            </p>
+            <h1 className="mt-1 font-serif text-3xl font-semibold text-white">{vx.sigTitle}</h1>
+            <p className="mt-2 max-w-2xl text-sm text-sky-100/85">{vx.sigIntro}</p>
 
-            {/* 4 Submenu Tabs */}
             <div className="mt-5 flex flex-wrap gap-2">
               {subTabs.map((tab) => (
                 <button
@@ -541,78 +526,44 @@ export default function App() {
           {activeSub === 'tech' ? (
             <div className="mt-6 space-y-5">
               <div className="grid gap-4 md:grid-cols-2">
-                <article className="rounded-sm border border-sky-200/20 bg-[#082447]/90 p-5">
-                  <h2 className="font-serif text-xl font-semibold text-[#E0A324]">
-                    Explicación Técnica
-                  </h2>
-                  <p className="mt-2 text-xs leading-relaxed text-sky-100/90">
-                    Cada firma electrónica emitida bajo nuestro sistema genera una <strong>huella criptográfica SHA-256 única</strong> vinculada al titular, fecha y hora exacta de emisión (sello de tiempo). Cualquier alteración posterior del documento invalida la correspondencia, permitiendo verificar la integridad de forma inmediata.
-                  </p>
-                </article>
-                <article className="rounded-sm border border-sky-200/20 bg-[#082447]/90 p-5">
-                  <h2 className="font-serif text-xl font-semibold text-[#56C2D1]">
-                    ¿Por qué necesitas nuestro respaldo?
-                  </h2>
-                  <p className="mt-2 text-xs leading-relaxed text-sky-100/90">
-                    Evita fraudes, suplantación de identidad y cuestionamientos sobre contratos, cartas o diplomas. Guardamos el registro de verificación y código QR en custodia segura para que clientes, empleadores o aliados validen tu firma en cualquier momento.
-                  </p>
-                </article>
-                <article className="rounded-sm border border-[#E0A324]/45 bg-[#082447]/90 p-5">
-                  <h2 className="font-serif text-xl font-semibold text-[#E0A324]">
-                    Precio más competitivo del mercado internacional
-                  </h2>
-                  <p className="mt-2 text-xs leading-relaxed text-sky-100/90">
-                    Frente a proveedores tradicionales con costos elevados y trámites lentos, ofrecemos activación ágil en línea con tarifas altamente competitivas para personas, emprendedores, pymes y corporativos en múltiples países.
-                  </p>
-                </article>
-                <article className="rounded-sm border border-sky-200/20 bg-[#082447]/90 p-5">
-                  <h2 className="font-serif text-xl font-semibold text-[#56C2D1]">
-                    Validez e interoperabilidad internacional
-                  </h2>
-                  <p className="mt-2 text-xs leading-relaxed text-sky-100/90">
-                    Alineada a principios internacionales de integridad y no repudio (documentos electrónicos y comercio transfronterizo), nuestra firma B2, QR y Avanzada aporta evidencia técnica verificable para acuerdos comerciales y académicos globales.
-                  </p>
-                </article>
+                {vx.sigCards.map((card, i) => (
+                  <article
+                    key={card.title}
+                    className={`rounded-sm border bg-[#082447]/90 p-5 ${
+                      i === 2 ? 'border-[#E0A324]/45' : 'border-sky-200/20'
+                    }`}
+                  >
+                    <h2
+                      className={`font-serif text-xl font-semibold ${
+                        i % 2 === 0 ? 'text-[#E0A324]' : 'text-[#56C2D1]'
+                      }`}
+                    >
+                      {card.title}
+                    </h2>
+                    <p className="mt-2 text-xs leading-relaxed text-sky-100/90">{card.body}</p>
+                  </article>
+                ))}
               </div>
               <div className="flex flex-wrap gap-3">
                 <button
                   type="button"
-                  onClick={() => openContact('Consulta Técnica — Firma Electrónica', 'Adquiere el servicio')}
+                  onClick={() => openContact(vx.sigConsultTopic, tx.buyServiceLabel)}
                   className="rounded-sm bg-[#E0A324] px-5 py-2.5 text-xs font-bold text-[#071B33] hover:bg-[#ebb642]"
                 >
-                  Solicitar Asesoría / Cotización
+                  {vx.sigConsultBtn}
                 </button>
                 <button
                   type="button"
                   onClick={() => setIsSignatureLabOpen(true)}
                   className="rounded-sm border border-[#56C2D1] px-5 py-2.5 text-xs font-semibold text-[#56C2D1] hover:bg-[#56C2D1] hover:text-[#071B33]"
                 >
-                  Abrir Laboratorio de Emisión y Custodia QR
+                  {vx.sigLabBtn}
                 </button>
               </div>
             </div>
           ) : (
             <div className="mt-6 grid gap-4 md:grid-cols-3">
-              {[
-                {
-                  id: 'b2',
-                  name: 'Firma Electrónica B2',
-                  price: 'Desde $35 USD',
-                  desc: 'Identidad digital verificable y huella criptográfica SHA-256 para respaldar contratos, cartas y expedientes.',
-                },
-                {
-                  id: 'qr',
-                  name: 'Firma Electrónica con Código QR',
-                  price: 'Desde $49 USD',
-                  desc: 'Sello QR instantáneo escaneable desde cualquier dispositivo para comprobar autenticidad y titularidad al instante.',
-                },
-                {
-                  id: 'adv',
-                  name: 'Firma Electrónica Avanzada',
-                  price: 'Desde $79 USD',
-                  desc: 'Respaldo corporativo ampliado con custodia extendida para gerencia, representaciones y convenios internacionales.',
-                },
-              ].map((item) => (
+              {vx.sigTiers.map((item) => (
                 <article
                   key={item.id}
                   className={`flex flex-col justify-between rounded-sm border p-5 ${
@@ -624,17 +575,21 @@ export default function App() {
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <FileSignature className="h-5 w-5 text-[#E0A324]" />
-                      <span className="font-mono text-xs font-bold text-[#56C2D1]">{item.price}</span>
+                      <span className="font-mono text-xs font-bold text-[#56C2D1]">
+                        {item.price}
+                      </span>
                     </div>
-                    <h2 className="mt-2 font-serif text-xl font-semibold text-white">{item.name}</h2>
+                    <h2 className="mt-2 font-serif text-xl font-semibold text-white">
+                      {item.name}
+                    </h2>
                     <p className="mt-1.5 text-xs leading-relaxed text-sky-100/85">{item.desc}</p>
                   </div>
                   <button
                     type="button"
-                    onClick={() => openContact(`${item.name} (${item.price})`, 'Comprar')}
+                    onClick={() => openContact(`${item.name} (${item.price})`, tx.buyLabel)}
                     className="mt-5 w-full rounded-sm bg-[#E0A324] px-3 py-2 text-xs font-bold text-[#071B33] hover:bg-[#ebb642]"
                   >
-                    Adquirir {item.name}
+                    {vx.sigAcquirePrefix} {item.name}
                   </button>
                 </article>
               ))}
@@ -654,65 +609,17 @@ export default function App() {
       activeView === 'apostille-certification' ||
       activeView === 'equivalency'
     ) {
-      const meta: Record<string, { kicker: string; title: string; body: string; cta: string; img: string }> = {
-        'business-school': {
-          kicker: 'Formación Ejecutiva',
-          title: 'Escuela de Negocios Lykke Global',
-          body: 'Programas prácticos en dirección empresarial, finanzas, comercio internacional, ventas consultivas, emprendimiento e innovación para niveles operativos, medios y ejecutivos.',
-          cta: 'Ingresar a la Escuela de Negocios',
-          img: ASSET_IMAGES.hero,
-        },
-        'language-academy': {
-          kicker: 'idiomas.lykkeglobal.com',
-          title: 'Academia de Lenguas Lykke Global',
-          body: 'Formación comunicativa en inglés, español, francés, italiano y portugués orientada a negocios, certificaciones A1–C2 y desempeño internacional.',
-          cta: 'Solicitar inscripción en Idiomas',
-          img: ASSET_IMAGES.academy,
-        },
-        'intensive-courses': {
-          kicker: 'Modalidad Acelerada',
-          title: 'Cursos Intensivos y Súper Intensivo',
-          body: 'Rutas rápidas de especialización intensiva para profesionales y empresas que necesitan resultados verificables en semanas.',
-          cta: 'Inscribirme en Curso Intensivo',
-          img: ASSET_IMAGES.academy,
-        },
-        equivalency: {
-          kicker: 'Reconocimiento de Experiencia',
-          title: 'Adherirse y Equivalencias',
-          body: 'Si cuentas con experiencia laboral, capacitación previa o estudios no finalizados, evaluamos tu trayectoria y equivalencias para optar a una credencial técnica oficial.',
-          cta: 'Iniciar Estudio de Equivalencia',
-          img: ASSET_IMAGES.certification,
-        },
-        'finish-education': {
-          kicker: 'Continuidad Académica',
-          title: 'Termina tu Formación y Profesionalización Empresarial',
-          body: 'Completa tus metas académicas y ejecutivas combinando cursos modulares, acompañamiento virtual y acreditación de competencias.',
-          cta: 'Recibir Asesoría Personalizada',
-          img: ASSET_IMAGES.hero,
-        },
-        'acquire-credential': {
-          kicker: 'Respaldo Documental',
-          title: 'Adquiere tu Credencial Oficial',
-          body: 'Credenciales digitales e impresas con código único verificable en línea, diseñadas para fortalecer tu hoja de vida y proyección internacional.',
-          cta: 'Solicitar mi Credencial',
-          img: ASSET_IMAGES.certification,
-        },
-        'intl-certification': {
-          kicker: 'Acreditación Global',
-          title: 'Certificación Internacional',
-          body: 'Certificados de competencias laborales y especialización con respaldo internacional y consulta pública en nuestro registro de verificación QR.',
-          cta: 'Comprar Certificación Internacional',
-          img: ASSET_IMAGES.certification,
-        },
-        'apostille-certification': {
-          kicker: 'Trámite Internacional',
-          title: 'Certificación con Homologación y Apostilla',
-          body: 'Gestión de respaldo internacional con opción a homologación académica y apostilla conforme a convenios internacionales vigentes.',
-          cta: 'Consultar Homologación y Apostilla',
-          img: ASSET_IMAGES.editorial,
-        },
+      const imgMap: Record<string, string> = {
+        'business-school': ASSET_IMAGES.hero,
+        'language-academy': ASSET_IMAGES.academy,
+        'intensive-courses': ASSET_IMAGES.academy,
+        equivalency: ASSET_IMAGES.certification,
+        'finish-education': ASSET_IMAGES.hero,
+        'acquire-credential': ASSET_IMAGES.certification,
+        'intl-certification': ASSET_IMAGES.certification,
+        'apostille-certification': ASSET_IMAGES.editorial,
       };
-      const m = meta[activeView];
+      const m = vx.academic[activeView];
       return (
         <section className="blue-cobalt-section px-5 py-9 lg:px-8">
           <div className="grid items-center gap-7 lg:grid-cols-12">
@@ -725,7 +632,7 @@ export default function App() {
               <div className="mt-6 flex flex-wrap gap-3">
                 <button
                   type="button"
-                  onClick={() => openContact(m.title, 'Adquiere el servicio')}
+                  onClick={() => openContact(m.title, tx.buyServiceLabel)}
                   className="rounded-sm bg-[#E0A324] px-5 py-2.5 text-xs font-bold text-[#071B33] hover:bg-[#ebb642]"
                 >
                   {m.cta}
@@ -736,22 +643,22 @@ export default function App() {
                     onClick={() => setIsEquivalencyOpen(true)}
                     className="rounded-sm border border-[#56C2D1] px-4 py-2.5 text-xs font-semibold text-[#56C2D1] hover:bg-[#56C2D1] hover:text-[#071B33]"
                   >
-                    Formulario Técnico de Equivalencias
+                    {vx.equivFormBtn}
                   </button>
                 ) : (
                   <button
                     type="button"
-                    onClick={() => openContact(m.title, 'Añade alianza comercial para tu negocio')}
+                    onClick={() => openContact(m.title, tx.allianceLabel)}
                     className="rounded-sm border border-[#56C2D1] px-4 py-2.5 text-xs font-semibold text-[#56C2D1] hover:bg-[#56C2D1] hover:text-[#071B33]"
                   >
-                    Añade alianza comercial
+                    {tx.addAlliance}
                   </button>
                 )}
               </div>
             </div>
             <div className="lg:col-span-5">
               <ImageFrame
-                src={m.img}
+                src={imgMap[activeView]}
                 alt={m.title}
                 aspectClass="aspect-[4/3]"
                 fallbackLabel={m.title}
@@ -768,22 +675,19 @@ export default function App() {
         <section className="blue-azure-section px-5 py-9 lg:px-8">
           <div className="border-b border-sky-200/20 pb-5">
             <p className="text-xs font-semibold uppercase tracking-wider text-[#56C2D1]">
-              Software e IT · Activos Digitales
+              {vx.subdomainsKicker}
             </p>
             <h1 className="mt-1 font-serif text-3xl font-semibold text-white">
-              Adquirir su Subdominio
+              {vx.subdomainsTitle}
             </h1>
-            <p className="mt-2 max-w-2xl text-sm text-sky-100/85">
-              Servicio tecnológico ofrecido por nuestra división de Software e IT: subdominios estratégicos reservados bajo lykkeglobal.com para desplegar tu proyecto, portal o marca comercial.
-            </p>
+            <p className="mt-2 max-w-2xl text-sm text-sky-100/85">{vx.subdomainsIntro}</p>
           </div>
 
           <div className="mt-5 rounded-sm border border-[#E0A324]/60 bg-[#082447]/95 p-4">
             <div className="flex items-start gap-2.5">
               <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#E0A324]" />
               <p className="text-xs leading-relaxed text-sky-100/90">
-                <strong className="text-[#E0A324]">Cláusula de Uso Aceptable y Derecho de Revocación:</strong>{' '}
-                Lykke Global Studio Professional Training &amp; Services Group LLC se reserva el derecho de suspender o retirar cualquier subdominio asignado por mala utilización, spam, fines no legales que puedan causar problemas o mala imagen al dominio principal (lykkeglobal.com) o por falta de pago.
+                <strong className="text-[#E0A324]">{vx.clauseLabel}</strong> {vx.clauseBody}
               </p>
             </div>
           </div>
@@ -814,14 +718,16 @@ export default function App() {
                     onClick={() => setInquiryProject(project)}
                     className="rounded-sm bg-[#E0A324] px-3.5 py-2 text-xs font-bold text-[#071B33] hover:bg-[#ebb642]"
                   >
-                    Adquirir su Subdominio
+                    {vx.subdomainBtn}
                   </button>
                   <button
                     type="button"
-                    onClick={() => openContact(`Alianza comercial: ${project.fullDomain}`, 'Añade alianza comercial para tu negocio')}
+                    onClick={() =>
+                      openContact(`${tx.allianceCommercial}: ${project.fullDomain}`, tx.allianceLabel)
+                    }
                     className="rounded-sm border border-[#56C2D1] px-3 py-2 text-xs font-semibold text-[#56C2D1] hover:bg-[#56C2D1] hover:text-[#071B33]"
                   >
-                    Alianza
+                    {tx.allianceShort}
                   </button>
                 </div>
               </article>
@@ -838,37 +744,12 @@ export default function App() {
             <p className="text-xs font-semibold uppercase tracking-wider text-[#E0A324]">
               Other Commerce &amp; Global Ventures
             </p>
-            <h1 className="mt-1 font-serif text-3xl font-semibold text-white">
-              Other Commerce
-            </h1>
-            <p className="mt-2 max-w-2xl text-sm text-sky-100/85">
-              Rama divisoria dedicada a iniciativas comerciales internacionales, representación de marcas, líneas especializadas y proyectos empresariales fuera de los catálogos estándar.
-            </p>
+            <h1 className="mt-1 font-serif text-3xl font-semibold text-white">Other Commerce</h1>
+            <p className="mt-2 max-w-2xl text-sm text-sky-100/85">{vx.otherIntro}</p>
           </div>
 
           <div className="mt-6 grid gap-4 md:grid-cols-2">
-            {[
-              {
-                title: 'International Trade & Product Distribution',
-                desc: 'Conexión comercial, distribución de mercancías y desarrollo de canales de venta entre América y Europa.',
-                cta: 'Adquiere el servicio',
-              },
-              {
-                title: 'Brand Representation & Private Label',
-                desc: 'Representación comercial de firmas, productos especializados y desarrollo de marca privada para mercados emergentes.',
-                cta: 'Adquiere el servicio',
-              },
-              {
-                title: 'Special Commercial Projects & Sourcing',
-                desc: 'Búsqueda de proveedores, negociación B2B y estructuración de operaciones comerciales bajo demanda.',
-                cta: 'Comprar',
-              },
-              {
-                title: 'Joint Ventures & New Market Entry',
-                desc: 'Co-inversión operativa y apertura estratégica de nuevas unidades de negocio internacionales.',
-                cta: 'Añade alianza comercial para tu negocio',
-              },
-            ].map((item) => (
+            {vx.otherItems.map((item) => (
               <article
                 key={item.title}
                 className="flex flex-col justify-between rounded-sm border border-sky-200/20 bg-[#082447]/90 p-5"
@@ -888,10 +769,12 @@ export default function App() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => openContact(`Alianza Other Commerce — ${item.title}`, 'Añade alianza comercial para tu negocio')}
+                    onClick={() =>
+                      openContact(`Other Commerce — ${item.title}`, tx.allianceLabel)
+                    }
                     className="rounded-sm border border-[#56C2D1] px-3 py-2 text-xs font-semibold text-[#56C2D1] hover:bg-[#56C2D1] hover:text-[#071B33]"
                   >
-                    Alianza comercial
+                    {tx.allianceCommercial}
                   </button>
                 </div>
               </article>
@@ -906,8 +789,8 @@ export default function App() {
         <section className="blue-cobalt-section px-5 py-9 lg:px-8">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-sky-200/20 pb-5">
             <div>
-              <h1 className="font-serif text-3xl font-semibold text-white">Portales del Grupo</h1>
-              <p className="mt-1 text-xs text-sky-100/85">Divisiones y subdominios operativos de Lykke Global Group.</p>
+              <h1 className="font-serif text-3xl font-semibold text-white">{vx.groupTitle}</h1>
+              <p className="mt-1 text-xs text-sky-100/85">{vx.groupSub}</p>
             </div>
             <button
               type="button"
@@ -915,7 +798,7 @@ export default function App() {
               className="inline-flex items-center gap-1.5 rounded-sm bg-[#E0A324] px-4 py-2 text-xs font-bold text-[#071B33] hover:bg-[#ebb642]"
             >
               <Plus className="h-4 w-4" />
-              <span>Añadir Proyecto</span>
+              <span>{vx.addProject}</span>
             </button>
           </div>
           <div className="mt-6 grid gap-4 md:grid-cols-2">
@@ -926,7 +809,9 @@ export default function App() {
               >
                 <div>
                   <span className="font-mono text-xs text-[#56C2D1]">{project.fullDomain}</span>
-                  <h2 className="mt-1 font-serif text-xl font-semibold text-white">{project.name[lang]}</h2>
+                  <h2 className="mt-1 font-serif text-xl font-semibold text-white">
+                    {project.name[lang]}
+                  </h2>
                   <p className="mt-1.5 text-xs text-sky-100/80">{project.tagline[lang]}</p>
                 </div>
                 <div className="mt-4 flex items-center justify-between">
@@ -935,14 +820,16 @@ export default function App() {
                     onClick={() => setActiveSubsiteId(project.id)}
                     className="inline-flex items-center gap-1 text-xs font-semibold text-[#E0A324] hover:text-white"
                   >
-                    <span>Abrir portal</span>
+                    <span>{vx.openPortal}</span>
                     <ArrowRight className="h-3.5 w-3.5" />
                   </button>
                   {project.id.startsWith('custom-') ? (
                     <button
                       type="button"
-                      onClick={() => setCustomProjects((prev) => prev.filter((p) => p.id !== project.id))}
-                      aria-label="Eliminar"
+                      onClick={() =>
+                        setCustomProjects((prev) => prev.filter((p) => p.id !== project.id))
+                      }
+                      aria-label={vx.remove}
                       className="text-sky-200/70 hover:text-amber-300"
                     >
                       <Trash2 className="h-4 w-4" />
@@ -987,6 +874,7 @@ export default function App() {
         viewParam === 'mission' || viewParam === 'vision' ? viewParam : 'rector';
       return (
         <InstitutionalPhilosophyView
+          lang={lang}
           activeTab={philTab}
           onChangeTab={(tab) => setViewParam(tab)}
           onOpenContact={(topic, actionType) => openContact(topic, actionType)}
@@ -1001,6 +889,7 @@ export default function App() {
         viewParam === 'c' || viewParam === 'd' || viewParam === 'other' ? viewParam : 'b';
       return (
         <MembersView
+          lang={lang}
           initialClass={memClass}
           onChangeClass={(cls) => setViewParam(cls)}
         />
@@ -1038,32 +927,24 @@ export default function App() {
 
       <div className="flex flex-1 flex-col px-2">
         <Header
+          lang={lang}
+          onChangeLang={setLang}
           onGoHome={() => handleSelectView('home')}
           onSelectPhilosophy={(tab) => handleSelectView('philosophy', tab)}
           onSelectMembers={(cls) => handleSelectView('members', cls)}
           onContact={() =>
             openContact(
-              'Información general Lykke Global Group',
-              'Contáctanos',
-              'Contacta a Lykke Global Group',
-              'Completa tus datos de contacto y mensaje para recibir atención personalizada.'
+              tx.defaultContactTopic,
+              tx.contactBtn,
+              tx.defaultContactTitle,
+              tx.defaultContactSub
             )
           }
           onOperatorLicense={() =>
-            openContact(
-              'Adquirir Licencia Operadora para mi País',
-              'Licencia Operadora Nacional',
-              'Adquiere Licencia Operadora para tu País',
-              'Representa y opera el ecosistema educativo, certificador y comercial de Lykke Global Group en tu país con respaldo internacional.'
-            )
+            openContact(tx.operatorTopic, tx.operatorBtn, tx.operatorTitle, tx.operatorSub)
           }
           onFranchise={() =>
-            openContact(
-              'Adquirir Franquicia Lykke Global Group',
-              'Franquicia Internacional',
-              'Adquiere Franquicias Lykke Global',
-              'Lleva un modelo probado de formación técnica, certificación de calidad, idiomas y servicios empresariales a tu ciudad.'
-            )
+            openContact(tx.franchiseTopic, tx.franchiseBtn, tx.franchiseTitle, tx.franchiseSub)
           }
           onToggleLeftMobile={() => setLeftDrawerOpen(true)}
           onToggleRightMobile={() => setRightDrawerOpen(true)}
@@ -1073,10 +954,10 @@ export default function App() {
         <div className="mx-auto flex w-full max-w-[1600px] flex-1 gap-0 xl:gap-4 xl:px-4 xl:py-4">
           {/* Desktop LEFT Sidebar Menu */}
           <aside
-            aria-label="Menú académico izquierdo"
+            aria-label={tx.drawerLeft}
             className="no-print hidden w-[256px] shrink-0 overflow-y-auto rounded-sm border border-sky-200/20 bg-[#082447]/95 p-3 xl:block xl:max-h-[calc(100vh-5.5rem)] xl:sticky xl:top-20"
           >
-            <LeftMenuPanel activeView={activeView} onSelect={handleSelectView} />
+            <LeftMenuPanel lang={lang} activeView={activeView} onSelect={handleSelectView} />
           </aside>
 
           {/* Center Main Content Area */}
@@ -1086,10 +967,10 @@ export default function App() {
 
           {/* Desktop RIGHT Sidebar Menu */}
           <aside
-            aria-label="Menú de divisiones derecho"
+            aria-label={tx.drawerRight}
             className="no-print hidden w-[256px] shrink-0 overflow-y-auto rounded-sm border border-sky-200/20 bg-[#082447]/95 p-3 xl:block xl:max-h-[calc(100vh-5.5rem)] xl:sticky xl:top-20"
           >
-            <RightMenuPanel activeView={activeView} onSelect={handleSelectView} />
+            <RightMenuPanel lang={lang} activeView={activeView} onSelect={handleSelectView} />
           </aside>
         </div>
 
@@ -1098,12 +979,12 @@ export default function App() {
           <div className="fixed inset-0 z-50 flex xl:hidden">
             <div className="relative h-full w-[82vw] max-w-[300px] overflow-y-auto bg-[#082447] p-4 shadow-2xl border-r border-sky-200/25">
               <div className="mb-3 flex items-center justify-between border-b border-white/10 pb-2">
-                <span className="text-xs font-bold text-[#E0A324]">Menú Izquierdo</span>
-                <button type="button" onClick={() => setLeftDrawerOpen(false)} aria-label="Cerrar">
+                <span className="text-xs font-bold text-[#E0A324]">{tx.drawerLeft}</span>
+                <button type="button" onClick={() => setLeftDrawerOpen(false)} aria-label={tx.close}>
                   <X className="h-5 w-5 text-white" />
                 </button>
               </div>
-              <LeftMenuPanel activeView={activeView} onSelect={handleSelectView} />
+              <LeftMenuPanel lang={lang} activeView={activeView} onSelect={handleSelectView} />
             </div>
             <div className="flex-1 bg-black/50" onClick={() => setLeftDrawerOpen(false)} />
           </div>
@@ -1115,12 +996,12 @@ export default function App() {
             <div className="flex-1 bg-black/50" onClick={() => setRightDrawerOpen(false)} />
             <div className="relative h-full w-[82vw] max-w-[300px] overflow-y-auto bg-[#082447] p-4 shadow-2xl border-l border-sky-200/25">
               <div className="mb-3 flex items-center justify-between border-b border-white/10 pb-2">
-                <span className="text-xs font-bold text-[#56C2D1]">Menú Derecho</span>
-                <button type="button" onClick={() => setRightDrawerOpen(false)} aria-label="Cerrar">
+                <span className="text-xs font-bold text-[#56C2D1]">{tx.drawerRight}</span>
+                <button type="button" onClick={() => setRightDrawerOpen(false)} aria-label={tx.close}>
                   <X className="h-5 w-5 text-white" />
                 </button>
               </div>
-              <RightMenuPanel activeView={activeView} onSelect={handleSelectView} />
+              <RightMenuPanel lang={lang} activeView={activeView} onSelect={handleSelectView} />
             </div>
           </div>
         ) : null}
@@ -1140,9 +1021,7 @@ export default function App() {
                 <p className="font-serif text-base font-bold text-white">
                   Lykke Global Studio Professional Training &amp; Services Group LLC
                 </p>
-                <p className="text-[11px] text-sky-200/75">
-                  © 2026 Lykke Global Group · New Mexico, Estados Unidos de América
-                </p>
+                <p className="text-[11px] text-sky-200/75">{tx.footerRights}</p>
                 <a
                   href={`mailto:${ADMIN_EMAIL}`}
                   className="mt-1 inline-block font-mono text-xs font-medium text-[#56C2D1] hover:text-[#E0A324] transition-colors"
@@ -1159,7 +1038,7 @@ export default function App() {
                 className="inline-flex items-center gap-1 text-sky-200 hover:text-white"
               >
                 <ShieldCheck className="h-3.5 w-3.5 text-[#E0A324]" />
-                <span>Marco Legal</span>
+                <span>{tx.legalShort}</span>
               </button>
               <button
                 type="button"
@@ -1170,13 +1049,11 @@ export default function App() {
               </button>
               <button
                 type="button"
-                onClick={() =>
-                  openContact('Información general Lykke Global Group', 'Contáctanos')
-                }
+                onClick={() => openContact(tx.defaultContactTopic, tx.contactBtn)}
                 className="inline-flex items-center gap-1.5 rounded-sm bg-[#E0A324] px-4 py-2 font-bold text-[#071B33] hover:bg-[#ebb642]"
               >
                 <Mail className="h-3.5 w-3.5" />
-                <span>Contáctanos</span>
+                <span>{tx.contactBtn}</span>
               </button>
             </div>
           </div>

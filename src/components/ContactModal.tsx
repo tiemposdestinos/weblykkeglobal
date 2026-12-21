@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Check, ExternalLink, X } from 'lucide-react';
 import { OFFICIAL_LOGO_URL } from '../data/initialProjects';
+import { PORTAL_TEXT } from '../data/localizedCatalog';
 import type { Lang } from '../types/lykke';
 
 export interface ContactSubmission {
@@ -118,23 +119,24 @@ export function ContactModal({
   onSubmit,
 }: ContactModalProps) {
   const c = COPY[lang];
+  const tx = PORTAL_TEXT[lang];
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [whatsapp, setWhatsapp] = useState('');
   const [address, setAddress] = useState('');
-  const [topic, setTopic] = useState(defaultTopic || 'Información general Lykke Global Group');
+  const [topic, setTopic] = useState(defaultTopic || tx.defaultContactTopic);
   const [message, setMessage] = useState('');
   const [lastPayload, setLastPayload] = useState<ContactSubmission | null>(null);
   const [error, setError] = useState('');
 
   useEffect(() => {
     if (isOpen) {
-      setTopic(defaultTopic || 'Información general Lykke Global Group');
+      setTopic(defaultTopic || tx.defaultContactTopic);
       setLastPayload(null);
       setError('');
     }
-  }, [isOpen, defaultTopic]);
+  }, [isOpen, defaultTopic, tx.defaultContactTopic]);
 
   if (!isOpen) return null;
 
@@ -225,7 +227,7 @@ export function ContactModal({
 
         {/* Official Institutional Emails Bar */}
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-b border-slate-200 bg-[#EEF6FC] px-6 py-2.5 text-[11px] text-[#0B1F3A]">
-          <span className="font-semibold text-[#0B4F7A]">Correos oficiales:</span>
+          <span className="font-semibold text-[#0B4F7A]">{tx.officialEmails}</span>
           <a
             href={`mailto:${PRESIDENT_EMAIL}`}
             className="font-mono font-semibold text-[#0B4F7A] underline underline-offset-2 hover:text-[#0B7C8C]"
@@ -334,7 +336,7 @@ export function ContactModal({
                 type="text"
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
-                placeholder="Calle, ciudad, estado/departamento, país"
+                placeholder={tx.addressPlaceholder}
                 className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm focus:border-[#0B7C8C] focus:outline-none"
               />
             </div>

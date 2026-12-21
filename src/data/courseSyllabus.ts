@@ -1,0 +1,635 @@
+import type { Lang } from '../types/lykke';
+
+export interface LocalizedLesson {
+  number: number;
+  duration: string;
+  title: Record<Lang, string>;
+  summary: Record<Lang, string>;
+  keyPoints: Record<Lang, string[]>;
+  exercise: Record<Lang, string>;
+}
+
+export const COURSE_SYLLABUS_PART1: Record<string, LocalizedLesson[]> = {
+  'occupational-safety': [
+    {
+      number: 1,
+      duration: '5 h',
+      title: {
+        es: 'Fundamentos de Seguridad y Salud Ocupacional',
+        en: 'Foundations of Occupational Safety & Health',
+        fr: 'Fondements de la Sécurité et Santé au Travail',
+        it: 'Fondamenti di Sicurezza e Salute sul Lavoro',
+      },
+      summary: {
+        es: 'Marco conceptual de prevención de accidentes, enfermedades laborales y cultura preventiva en plantas, obras y oficinas.',
+        en: 'Core framework for preventing workplace accidents, occupational illnesses, and building a preventive safety culture.',
+        fr: 'Cadre de prévention des accidents, maladies professionnelles et culture sécurité en entreprise.',
+        it: 'Quadro di prevenzione di infortuni, malattie professionali e cultura della sicurezza in azienda.',
+      },
+      keyPoints: {
+        es: ['Diferencia entre peligro, riesgo y accidente.', 'Roles y deberes de dirección, supervisores y personal.'],
+        en: ['Difference between hazard, risk, and incident.', 'Safety duties for leadership, supervisors, and staff.'],
+        fr: ['Différence entre danger, risque et incident.', 'Rôles de la direction, des superviseurs et des équipes.'],
+        it: ['Differenza tra pericolo, rischio e infortunio.', 'Ruoli di direzione, supervisori e personale.'],
+      },
+      exercise: {
+        es: 'Identifica 5 peligros reales en tu entorno de trabajo y clasifícalos por nivel de exposición.',
+        en: 'List 5 real hazards in your workplace and classify each by exposure level.',
+        fr: 'Listez 5 dangers réels dans votre milieu de travail et classez-les par exposition.',
+        it: 'Elenca 5 pericoli reali nel tuo luogo di lavoro e classificali per esposizione.',
+      },
+    },
+    {
+      number: 2,
+      duration: '5 h',
+      title: {
+        es: 'Identificación de Peligros y Matriz de Riesgos',
+        en: 'Hazard Identification & Risk Matrix',
+        fr: 'Identification des Dangers et Matrice de Risques',
+        it: 'Identificazione dei Pericoli e Matrice dei Rischi',
+      },
+      summary: {
+        es: 'Metodología práctica para valorar probabilidad vs. severidad y priorizar controles de ingeniería y administrativos.',
+        en: 'Practical method to score likelihood vs. severity and prioritize engineering and administrative controls.',
+        fr: 'Méthode pratique pour évaluer probabilité et gravité et prioriser les mesures de maîtrise.',
+        it: 'Metodo pratico per valutare probabilità e gravità e definire le priorità di controllo.',
+      },
+      keyPoints: {
+        es: ['Jerarquía de controles: eliminación, sustitución, ingeniería, EPP.', 'Registro documental de medidas correctivas.'],
+        en: ['Hierarchy of controls: elimination, substitution, engineering, PPE.', 'Documenting corrective action plans.'],
+        fr: ['Hiérarchie des mesures : élimination, substitution, ingénierie, EPI.', 'Suivi documentaire des actions correctives.'],
+        it: ['Gerarchia dei controlli: eliminazione, sostituzione, ingegneria, DPI.', 'Registrazione documentale delle azioni correttive.'],
+      },
+      exercise: {
+        es: 'Construye una matriz simple de 3 riesgos críticos con responsable y fecha límite.',
+        en: 'Build a simple 3-risk matrix assigning an owner and target date for each control.',
+        fr: 'Créez une matrice de 3 risques critiques avec responsable et échéance.',
+        it: 'Costruisci una matrice con 3 rischi critici indicando responsabile e scadenza.',
+      },
+    },
+    {
+      number: 3,
+      duration: '5 h',
+      title: {
+        es: 'Equipo de Protección Personal (EPP) y Uso Seguro',
+        en: 'Personal Protective Equipment (PPE) & Safe Use',
+        fr: 'Équipements de Protection Individuelle (EPI)',
+        it: 'Dispositivi di Protezione Individuale (DPI)',
+      },
+      summary: {
+        es: 'Selección, inspección, mantenimiento y reposición de cascos, guantes, protección ocular, auditiva y respiratoria.',
+        en: 'Selection, inspection, maintenance, and replacement of helmets, gloves, eye, hearing, and respiratory gear.',
+        fr: 'Choix, inspection, entretien et remplacement des casques, gants, protections visuelles et respiratoires.',
+        it: 'Scelta, ispezione, manutenzione e sostituzione di caschi, guanti e protezioni oculari, uditive e respiratorie.',
+      },
+      keyPoints: {
+        es: ['Criterios de certificación y ajuste ergonómico del EPP.', 'Inspección previa al turno y descarte de equipo dañado.'],
+        en: ['Certification criteria and proper ergonomic fit.', 'Pre-shift inspection and disposal of damaged gear.'],
+        fr: ['Critères de certification et ajustement ergonomique.', 'Inspection avant poste et mise au rebut du matériel abîmé.'],
+        it: ['Criteri di certificazione e corretta vestibilità.', 'Ispezione pre-turno e sostituzione dei DPI danneggiati.'],
+      },
+      exercise: {
+        es: 'Elabora una lista de verificación de EPP para un puesto operativo de tu empresa.',
+        en: 'Draft a PPE checklist for one operational role in your organization.',
+        fr: 'Rédigez une check-list EPI pour un poste opérationnel de votre entreprise.',
+        it: 'Prepara una checklist DPI per un ruolo operativo della tua azienda.',
+      },
+    },
+    {
+      number: 4,
+      duration: '5 h',
+      title: {
+        es: 'Ergonomía Laboral y Prevención de Lesiones',
+        en: 'Workplace Ergonomics & Injury Prevention',
+        fr: 'Ergonomie au Travail et Prévention des Troubles',
+        it: 'Ergonomia Lavorativa e Prevenzione Infortuni',
+      },
+      summary: {
+        es: 'Diseño ergonómico de estaciones de trabajo, manejo manual de cargas y pausas activas para prevenir fatiga y lesiones.',
+        en: 'Ergonomic workstation design, safe manual lifting, and active breaks to prevent strain and musculoskeletal injuries.',
+        fr: 'Aménagement ergonomique des postes, manutention manuelle sûre et pauses actives.',
+        it: 'Progettazione ergonomica delle postazioni, movimentazione manuale sicura e pause attive.',
+      },
+      keyPoints: {
+        es: ['Técnicas seguras de levantamiento y límites de carga.', 'Ajuste de altura de pantalla, silla y soporte lumbar.'],
+        en: ['Safe lifting mechanics and load limits.', 'Screen height, seating, and lumbar support setup.'],
+        fr: ['Techniques de levage sûres et limites de charge.', 'Réglage écran, siège et soutien lombaire.'],
+        it: ['Tecniche sicure di sollevamento e limiti di carico.', 'Regolazione di schermo, seduta e supporto lombare.'],
+      },
+      exercise: {
+        es: 'Evalúa tu estación de trabajo y aplica 3 ajustes ergonómicos inmediatos.',
+        en: 'Audit your workstation and apply 3 immediate ergonomic improvements.',
+        fr: 'Évaluez votre poste et appliquez 3 ajustements ergonomiques immédiats.',
+        it: 'Valuta la tua postazione e applica 3 miglioramenti ergonomici immediati.',
+      },
+    },
+    {
+      number: 5,
+      duration: '5 h',
+      title: {
+        es: 'Señalización Técnica y Orden 5S',
+        en: 'Safety Signage & 5S Housekeeping',
+        fr: 'Signalisation Technique et Méthode 5S',
+        it: 'Segnaletica Tecnica e Metodo 5S',
+      },
+      summary: {
+        es: 'Código de colores, pictogramas de advertencia, prohibición y rutas de evacuación combinados con disciplina 5S.',
+        en: 'Color coding, warning and prohibition pictograms, and evacuation signage paired with 5S housekeeping.',
+        fr: 'Codes couleur, pictogrammes de sécurité et voies d’évacuation associés aux 5S.',
+        it: 'Codici colore, pittogrammi di sicurezza e vie di fuga integrati con la metodologia 5S.',
+      },
+      keyPoints: {
+        es: ['Ubicación visible y altura estándar de señales de salida.', 'Reducción de caídas y tropiezos mediante orden 5S.'],
+        en: ['Clear visibility and standard height for exit signs.', 'Preventing slips and trips through 5S discipline.'],
+        fr: ['Visibilité et hauteur standard des panneaux de sortie.', 'Prévention des chutes par la discipline 5S.'],
+        it: ['Visibilità e altezza standard della segnaletica di uscita.', 'Riduzione di scivolamenti e inciampi con le 5S.'],
+      },
+      exercise: {
+        es: 'Revisa un área física y propón 4 mejoras de orden y señalización.',
+        en: 'Inspect one workspace area and propose 4 signage or housekeeping upgrades.',
+        fr: 'Inspectez une zone et proposez 4 améliorations de signalisation ou de rangement.',
+        it: 'Esamina un’area di lavoro e proponi 4 miglioramenti di ordine e segnaletica.',
+      },
+    },
+    {
+      number: 6,
+      duration: '5 h',
+      title: {
+        es: 'Planes de Emergencia, Evacuación y Brigadas',
+        en: 'Emergency Plans, Evacuation & Response Brigades',
+        fr: 'Plans d’Urgence, Évacuation et Brigades',
+        it: 'Piani di Emergenza, Evacuazione e Squadre',
+      },
+      summary: {
+        es: 'Organización de brigadas contra incendio, puntos de reunión, simulacros y protocolos de actuación ante desastres.',
+        en: 'Setting up fire brigades, assembly points, evacuation drills, and incident response protocols.',
+        fr: 'Organisation des brigades incendie, points de rassemblement, exercices et protocoles.',
+        it: 'Organizzazione delle squadre antincendio, punti di raccolta, prove di evacuazione e protocolli.',
+      },
+      keyPoints: {
+        es: ['Secuencia de alarma, evacuación ordenada y conteo.', 'Mantenimiento y clases de extintores portátiles.'],
+        en: ['Alarm sequence, orderly evacuation, and headcount.', 'Portable extinguisher classes and monthly checks.'],
+        fr: ['Séquence d’alerte, évacuation ordonnée et comptage.', 'Classes d’extincteurs et vérifications mensuelles.'],
+        it: ['Sequenza di allarme, evacuazione ordinata e appello.', 'Classi di estintori e controlli periodici.'],
+      },
+      exercise: {
+        es: 'Esquematiza la ruta de evacuación y el punto de reunión de tu centro.',
+        en: 'Sketch the evacuation route and assembly point for your facility.',
+        fr: 'Tracez le plan d’évacuation et le point de rassemblement de votre site.',
+        it: 'Traccia la via di fuga e il punto di raccolta della tua sede.',
+      },
+    },
+    {
+      number: 7,
+      duration: '5 h',
+      title: {
+        es: 'Primeros Auxilios Básicos e Investigación de Incidentes',
+        en: 'Basic First Aid & Incident Investigation',
+        fr: 'Premiers Secours et Enquête sur les Incidents',
+        it: 'Primo Soccorso Base e Indagine Incidenti',
+      },
+      summary: {
+        es: 'Atención inicial ante lesiones leves, control de botiquín y análisis de causa raíz para evitar reincidencia.',
+        en: 'Initial response to minor injuries, first-aid kit upkeep, and root-cause analysis to prevent recurrence.',
+        fr: 'Réaction initiale face aux blessures, gestion de trousse de secours et analyse des causes racines.',
+        it: 'Intervento iniziale per lievi infortuni, gestione cassetta medica e analisi delle cause radice.',
+      },
+      keyPoints: {
+        es: ['Regla de oro: proteger, avisar y socorrer (PAS).', 'Reporte inmediato de cuasi-accidentes como alerta temprana.'],
+        en: ['Core triage rule: secure, alert, assist.', 'Logging near-misses as early warning indicators.'],
+        fr: ['Règle clé : protéger, alerter, secourir.', 'Déclaration des presqu’accidents comme alerte précoce.'],
+        it: ['Regola chiave: proteggere, avvisare, soccorrere.', 'Segnalazione dei quasi-infortuni come prevenzione.'],
+      },
+      exercise: {
+        es: 'Redacta un reporte breve de un cuasi-accidente con su acción preventiva.',
+        en: 'Write a brief near-miss report including one preventive action.',
+        fr: 'Rédigez un court rapport de presqu’accident avec action préventive.',
+        it: 'Scrivi un breve rapporto di quasi-infortunio con un’azione preventiva.',
+      },
+    },
+    {
+      number: 8,
+      duration: '5 h',
+      title: {
+        es: 'Cumplimiento Normativo y Auditoría Final',
+        en: 'Regulatory Compliance & Final Audit',
+        fr: 'Conformité Réglementaire et Audit Final',
+        it: 'Conformità Normativa e Audit Finale',
+      },
+      summary: {
+        es: 'Consolidación del expediente documental, indicadores de accidentabilidad y evaluación final para certificación.',
+        en: 'Document binder consolidation, incident-rate KPIs, and final assessment for certification.',
+        fr: 'Dossier documentaire complet, indicateurs de fréquence et évaluation finale certifiante.',
+        it: 'Consolidamento del fascicolo documentale, KPI infortuni e valutazione finale.',
+      },
+      keyPoints: {
+        es: ['Registro de capacitaciones, inspecciones y actas.', 'Cálculo básico de índices de frecuencia y severidad.'],
+        en: ['Training logs, inspection records, and meeting minutes.', 'Calculating core frequency and severity rates.'],
+        fr: ['Registres de formation, inspections et comptes rendus.', 'Calcul des taux de fréquence et de gravité.'],
+        it: ['Registri formazione, ispezioni e verbali.', 'Calcolo base degli indici di frequenza e gravità.'],
+      },
+      exercise: {
+        es: 'Prepara tu plan anual resumido de seguridad ocupacional de 1 página.',
+        en: 'Prepare a 1-page annual occupational safety summary plan.',
+        fr: 'Préparez un plan annuel synthétique sécurité d’une page.',
+        it: 'Prepara un piano annuale sintetico di sicurezza di una pagina.',
+      },
+    },
+  ],
+  'quality-iso': [
+    {
+      number: 1,
+      duration: '5 h',
+      title: {
+        es: 'Principios de Gestión de Calidad Internacional',
+        en: 'Principles of International Quality Management',
+        fr: 'Principes de Management International de la Qualité',
+        it: 'Principi di Gestione Internazionale della Qualità',
+      },
+      summary: {
+        es: 'Enfoque al cliente, liderazgo, mejora continua y toma de decisiones basada en evidencia verificable.',
+        en: 'Customer focus, leadership, continuous improvement, and evidence-based decision-making.',
+        fr: 'Orientation client, leadership, amélioration continue et décisions fondées sur des preuves.',
+        it: 'Orientamento al cliente, leadership, miglioramento continuo e decisioni basate su evidenze.',
+      },
+      keyPoints: {
+        es: ['Ciclo PHVA (Planificar, Hacer, Verificar, Actuar).', 'Alineación de objetivos de calidad con la estrategia.'],
+        en: ['PDCA cycle (Plan, Do, Check, Act).', 'Aligning quality goals with corporate strategy.'],
+        fr: ['Cycle PDCA (Planifier, Faire, Vérifier, Agir).', 'Alignement des objectifs qualité avec la stratégie.'],
+        it: ['Ciclo PDCA (Pianificare, Fare, Verificare, Agire).', 'Allineamento degli obiettivi qualità alla strategia.'],
+      },
+      exercise: {
+        es: 'Define 2 objetivos medibles de calidad para tu área o negocio.',
+        en: 'Define 2 measurable quality objectives for your team or business.',
+        fr: 'Définissez 2 objectifs qualité mesurables pour votre activité.',
+        it: 'Definisci 2 obiettivi di qualità misurabili per la tua azienda.',
+      },
+    },
+    {
+      number: 2,
+      duration: '5 h',
+      title: {
+        es: 'Mapeo y Estandarización de Procesos (SOP)',
+        en: 'Process Mapping & Standard Operating Procedures',
+        fr: 'Cartographie des Processus et Procédures (SOP)',
+        it: 'Mappatura dei Processi e Procedure Operative (SOP)',
+      },
+      summary: {
+        es: 'Cómo documentar entradas, actividades, responsables y salidas en procedimientos claros y replicables.',
+        en: 'Documenting inputs, activities, owners, and outputs into clear, repeatable SOPs.',
+        fr: 'Documenter entrées, activités, responsables et sorties dans des procédures claires.',
+        it: 'Documentare input, attività, responsabili e output in procedure chiare e replicabili.',
+      },
+      keyPoints: {
+        es: ['Diferencia entre procesos estratégicos, clave y de apoyo.', 'Control de versiones y fechas de vigencia.'],
+        en: ['Core, strategic, and support process tiers.', 'Version control and effective dates.'],
+        fr: ['Processus stratégiques, clés et support.', 'Gestion des versions et dates d’effet.'],
+        it: ['Processi strategici, primari e di supporto.', 'Controllo versioni e date di validità.'],
+      },
+      exercise: {
+        es: 'Redacta un SOP resumido de 6 pasos para un proceso crítico.',
+        en: 'Write a 6-step summary SOP for one critical workflow.',
+        fr: 'Rédigez une procédure résumée en 6 étapes pour un processus clé.',
+        it: 'Redigi una SOP sintetica in 6 passaggi per un processo critico.',
+      },
+    },
+    {
+      number: 3,
+      duration: '5 h',
+      title: {
+        es: 'Control Documental y Trazabilidad',
+        en: 'Document Control & Traceability',
+        fr: 'Maîtrise Documentaire et Traçabilité',
+        it: 'Controllo Documentale e Tracciabilità',
+      },
+      summary: {
+        es: 'Organización de registros digitales y físicos con códigos únicos, respaldo y fácil auditoría.',
+        en: 'Structuring digital and physical records with unique codes, backups, and audit readiness.',
+        fr: 'Organisation des dossiers avec codes uniques, sauvegardes et accès rapide en audit.',
+        it: 'Organizzazione dei registri con codici univoci, backup e pronta verificabilità.',
+      },
+      keyPoints: {
+        es: ['Codificación alfanumérica estándar de archivos.', 'Retención, archivo seguro y permisos de acceso.'],
+        en: ['Standard alphanumeric document coding.', 'Retention schedules and access permissions.'],
+        fr: ['Codification alphanumérique standard.', 'Durées de conservation et droits d’accès.'],
+        it: ['Codifica alfanumerica standard dei documenti.', 'Conservazione sicura e permessi di accesso.'],
+      },
+      exercise: {
+        es: 'Diseña una tabla de codificación para 5 tipos de documentos internos.',
+        en: 'Create a coding table for 5 internal document types.',
+        fr: 'Créez un tableau de codification pour 5 types de documents.',
+        it: 'Crea una tabella di codifica per 5 tipologie documentali.',
+      },
+    },
+    {
+      number: 4,
+      duration: '5 h',
+      title: {
+        es: 'Indicadores KPI de Calidad y Servicio',
+        en: 'Quality & Service KPI Dashboards',
+        fr: 'Indicateurs KPI de Qualité et Service',
+        it: 'Indicatori KPI di Qualità e Servizio',
+      },
+      summary: {
+        es: 'Construcción de tableros de desempeño para medir entregas a tiempo, defectos, reclamos y satisfacción.',
+        en: 'Building scorecards for on-time delivery, defect rates, complaints, and customer satisfaction.',
+        fr: 'Création de tableaux de bord pour délais, défauts, réclamations et satisfaction.',
+        it: 'Costruzione di cruscotto per puntualità, difetti, reclami e soddisfazione cliente.',
+      },
+      keyPoints: {
+        es: ['Fórmula, meta, frecuencia y dueño de cada KPI.', 'Alertas tempranas cuando un indicador cae bajo la meta.'],
+        en: ['Formula, target, cadence, and owner per KPI.', 'Early warning alerts for off-target metrics.'],
+        fr: ['Formule, cible, fréquence et responsable par KPI.', 'Alertes rapides en cas d’écart.'],
+        it: ['Formula, target, frequenza e responsabile per KPI.', 'Allerte rapide in caso di scostamento.'],
+      },
+      exercise: {
+        es: 'Configura 3 KPI clave con su meta trimestral ideal.',
+        en: 'Define 3 core KPIs with quarterly target benchmarks.',
+        fr: 'Définissez 3 KPI clés avec leurs cibles trimestrielles.',
+        it: 'Definisci 3 KPI chiave con il relativo target trimestrale.',
+      },
+    },
+    {
+      number: 5,
+      duration: '5 h',
+      title: {
+        es: 'No Conformidades y Acciones Correctivas (CAPA)',
+        en: 'Non-Conformities & Corrective Actions (CAPA)',
+        fr: 'Non-Conformités et Actions Correctives (CAPA)',
+        it: 'Non Conformità e Azioni Correttive (CAPA)',
+      },
+      summary: {
+        es: 'Uso de los 5 Porqués e Ishikawa para atacar la causa raíz de fallos y verificar la eficacia de la solución.',
+        en: 'Applying 5 Whys and Ishikawa diagrams to eliminate root causes and verify closure effectiveness.',
+        fr: 'Utilisation des 5 Pourquoi et d’Ishikawa pour éliminer les causes racines.',
+        it: 'Applicazione dei 5 Perché e diagramma di Ishikawa per eliminare le cause radice.',
+      },
+      keyPoints: {
+        es: ['Corrección inmediata vs. acción correctiva de fondo.', 'Verificación de eficacia a los 30–60 días.'],
+        en: ['Immediate containment vs. systemic root-cause fix.', 'Effectiveness verification after 30–60 days.'],
+        fr: ['Correction immédiate vs action corrective durable.', 'Vérification d’efficacité sous 30 à 60 jours.'],
+        it: ['Contenimento immediato vs azione correttiva di sistema.', 'Verifica di efficacia dopo 30–60 giorni.'],
+      },
+      exercise: {
+        es: 'Aplica los 5 Porqués a una queja o error frecuente de tu operación.',
+        en: 'Run a 5 Whys analysis on one recurring operational error.',
+        fr: 'Appliquez les 5 Pourquoi à une erreur récurrente.',
+        it: 'Applica i 5 Perché a un errore operativo ricorrente.',
+      },
+    },
+    {
+      number: 6,
+      duration: '5 h',
+      title: {
+        es: 'Auditorías Internas Paso a Paso',
+        en: 'Step-by-Step Internal Quality Audits',
+        fr: 'Audits Qualité Internes Étape par Étape',
+        it: 'Audit Interni di Qualità Passo dopo Passo',
+      },
+      summary: {
+        es: 'Planificación, entrevistas, evidencia objetiva, redacción de hallazgos e informe ejecutivo de auditoría.',
+        en: 'Planning, interviewing, collecting objective evidence, writing findings, and audit reporting.',
+        fr: 'Planification, entretiens, preuves objectives et rapport d’audit.',
+        it: 'Pianificazione, interviste, evidenze oggettive e report finale di audit.',
+      },
+      keyPoints: {
+        es: ['Imparcialidad e independencia del auditor interno.', 'Redacción clara de observaciones sin ambigüedad.'],
+        en: ['Auditor impartiality and objectivity.', 'Writing clear, unambiguous audit findings.'],
+        fr: ['Impartialité de l’auditeur interne.', 'Rédaction précise des constats.'],
+        it: ['Imparzialità dell’auditor interno.', 'Stesura chiara e oggettiva dei rilievi.'],
+      },
+      exercise: {
+        es: 'Redacta 4 preguntas de auditoría para verificar un proceso de atención al cliente.',
+        en: 'Draft 4 audit questions to verify a customer-service workflow.',
+        fr: 'Rédigez 4 questions d’audit pour vérifier le service client.',
+        it: 'Scrivi 4 domande di audit per verificare il servizio clienti.',
+      },
+    },
+    {
+      number: 7,
+      duration: '6 h',
+      title: {
+        es: 'Preparación para Certificación Lykke Veritas',
+        en: 'Readiness for Lykke Veritas Certification',
+        fr: 'Préparation à la Certification Lykke Veritas',
+        it: 'Preparazione alla Certificazione Lykke Veritas',
+      },
+      summary: {
+        es: 'Lista de chequeo final, simulación de evaluación y mantenimiento del sello internacional verificable por QR.',
+        en: 'Final checklist, mock assessment, and maintaining the QR-verifiable international seal.',
+        fr: 'Check-list finale, simulation et maintien du sceau vérifiable par QR.',
+        it: 'Checklist finale, simulazione e mantenimento del sigillo verificabile via QR.',
+      },
+      keyPoints: {
+        es: ['Consolidación de evidencias para revisión del comité.', 'Plan de renovación y mejora continua bianual.'],
+        en: ['Assembling committee-ready evidence.', 'Two-year renewal and continuous improvement plan.'],
+        fr: ['Dossier de preuves prêt pour le comité.', 'Plan de renouvellement bisannuel.'],
+        it: ['Raccolta delle evidenze per il comitato.', 'Piano di rinnovo e miglioramento biennale.'],
+      },
+      exercise: {
+        es: 'Completa tu autoevaluación de preparación documental (0–100%).',
+        en: 'Score your current documentation readiness (0–100%).',
+        fr: 'Évaluez votre niveau de préparation documentaire (0–100%).',
+        it: 'Valuta la tua preparazione documentale attuale (0–100%).',
+      },
+    },
+  ],
+  'logistics-supply': [
+    {
+      number: 1,
+      duration: '5 h',
+      title: {
+        es: 'Cadena de Suministro y Flujo Internacional',
+        en: 'Global Supply Chain & Trade Flows',
+        fr: 'Chaîne Logistique et Flux Internationaux',
+        it: 'Supply Chain e Flussi Commerciali Globali',
+      },
+      summary: {
+        es: 'Visión de extremo a extremo desde abastecimiento, producción, almacenaje y distribución hasta entrega final.',
+        en: 'End-to-end view from sourcing, production, warehousing, and distribution to final delivery.',
+        fr: 'Vue complète de l’approvisionnement, production, stockage jusqu’à la livraison.',
+        it: 'Visione completa da approvvigionamento, produzione, magazzino fino alla consegna finale.',
+      },
+      keyPoints: {
+        es: ['Integración entre compras, inventario y servicio al cliente.', 'Identificación de cuellos de botella logísticos.'],
+        en: ['Aligning procurement, inventory, and customer service.', 'Spotting logistics bottlenecks early.'],
+        fr: ['Alignement achats, stocks et service client.', 'Repérage rapide des goulots d’étranglement.'],
+        it: ['Allineamento tra acquisti, scorte e servizio clienti.', 'Individuazione dei colli di bottiglia logistici.'],
+      },
+      exercise: {
+        es: 'Dibuja los 5 eslabones principales de tu cadena de suministro actual.',
+        en: 'Map the 5 core links in your current supply chain.',
+        fr: 'Schématisez les 5 maillons clés de votre chaîne actuelle.',
+        it: 'Disegna i 5 anelli principali della tua supply chain.',
+      },
+    },
+    {
+      number: 2,
+      duration: '6 h',
+      title: {
+        es: 'Incoterms y Contratos de Compraventa',
+        en: 'Incoterms & International Sales Contracts',
+        fr: 'Incoterms et Contrats Commerciaux',
+        it: 'Incoterms e Contratti Internazionali',
+      },
+      summary: {
+        es: 'Aplicación práctica de EXW, FOB, CIF, CIP y DDP para asignar costos, seguros y riesgo en frontera.',
+        en: 'Practical application of EXW, FOB, CIF, CIP, and DDP to allocate cost, insurance, and risk.',
+        fr: 'Usage pratique des Incoterms EXW, FOB, CIF, CIP et DDP pour répartir coûts et risques.',
+        it: 'Uso pratico di EXW, FOB, CIF, CIP e DDP per ripartire costi, assicurazioni e rischi.',
+      },
+      keyPoints: {
+        es: ['Punto exacto donde se transfiere el riesgo al comprador.', 'Relación entre Incoterm y costo final en destino.'],
+        en: ['Exact risk-transfer point between seller and buyer.', 'Impact of each Incoterm on landed cost.'],
+        fr: ['Point exact de transfert du risque.', 'Impact de chaque Incoterm sur le coût rendu.'],
+        it: ['Punto esatto di trasferimento del rischio.', 'Impatto di ciascun Incoterm sul costo a destino.'],
+      },
+      exercise: {
+        es: 'Compara el costo y riesgo entre cotizar FOB vs. CIF en una operación.',
+        en: 'Compare cost and risk between quoting FOB vs. CIF on a sample shipment.',
+        fr: 'Comparez coûts et risques entre FOB et CIF sur une expédition.',
+        it: 'Confronta costi e rischi tra una quotazione FOB e CIF.',
+      },
+    },
+    {
+      number: 3,
+      duration: '5 h',
+      title: {
+        es: 'Documentación Aduanera y Exportación',
+        en: 'Customs Documentation & Export Readiness',
+        fr: 'Documents Douaniers et Exportation',
+        it: 'Documentazione Doganale ed Export',
+      },
+      summary: {
+        es: 'Factura comercial, lista de empaque, certificado de origen, Bill of Lading y despacho aduanero ágil.',
+        en: 'Commercial invoice, packing list, certificate of origin, Bill of Lading, and smooth clearance.',
+        fr: 'Facture commerciale, liste de colisage, certificat d’origine et connaissement.',
+        it: 'Fattura commerciale, packing list, certificato di origine e polizza di carico.',
+      },
+      keyPoints: {
+        es: ['Coherencia exacta entre pesos, valores y partidas arancelarias.', 'Prevención de multas y demoras en puerto.'],
+        en: ['Matching weights, values, and HS codes accurately.', 'Avoiding port fines and clearance delays.'],
+        fr: ['Cohérence entre poids, valeurs et codes douaniers.', 'Éviter pénalités et blocages portuaires.'],
+        it: ['Coerenza tra pesi, valori e codici doganali.', 'Prevenzione di sanzioni e ritardi in porto.'],
+      },
+      exercise: {
+        es: 'Revisa una lista de empaque modelo e identifica 3 datos obligatorios.',
+        en: 'Review a sample packing list and highlight 3 mandatory fields.',
+        fr: 'Contrôlez une liste de colisage et notez 3 champs obligatoires.',
+        it: 'Esamina una packing list e indica 3 dati obbligatori.',
+      },
+    },
+    {
+      number: 4,
+      duration: '6 h',
+      title: {
+        es: 'Transporte Multimodal y Costeo de Fletes',
+        en: 'Multimodal Freight & Cost Optimization',
+        fr: 'Transport Multimodal et Coûts de Fret',
+        it: 'Trasporto Multimodale e Ottimizzazione Noli',
+      },
+      summary: {
+        es: 'Criterios para elegir transporte marítimo, aéreo, terrestre o ferroviario optimizando tiempo y margen.',
+        en: 'Selecting sea, air, road, or rail freight to balance transit speed, reliability, and margin.',
+        fr: 'Arbitrage entre fret maritime, aérien, routier et ferroviaire selon délai et marge.',
+        it: 'Scelta tra trasporto marittimo, aereo, stradale e ferroviario bilanciando tempi e margini.',
+      },
+      keyPoints: {
+        es: ['Cálculo de peso volumétrico vs. peso real.', 'Consolidación de carga LCL vs. contenedor completo FCL.'],
+        en: ['Volumetric weight vs. actual weight billing.', 'LCL consolidation vs. full container load (FCL).'],
+        fr: ['Poids volumétrique vs poids réel.', 'Groupage LCL vs conteneur complet FCL.'],
+        it: ['Peso volumetrico vs peso reale.', 'Consolidamento LCL vs container completo FCL.'],
+      },
+      exercise: {
+        es: 'Calcula el mejor modo de transporte para una carga urgente vs. una programada.',
+        en: 'Recommend the best transport mode for an urgent vs. planned shipment.',
+        fr: 'Choisissez le mode optimal pour un envoi urgent vs planifié.',
+        it: 'Indica la modalità migliore per un carico urgente vs programmato.',
+      },
+    },
+    {
+      number: 5,
+      duration: '5 h',
+      title: {
+        es: 'Control de Inventarios y Almacenes',
+        en: 'Inventory Control & Warehousing',
+        fr: 'Gestion des Stocks et Entrepôts',
+        it: 'Controllo Scorte e Gestione Magazzino',
+      },
+      summary: {
+        es: 'Clasificación ABC, punto de reorden, stock de seguridad, FIFO/FEFO y exactitud de inventarios.',
+        en: 'ABC classification, reorder points, safety stock, FIFO/FEFO rotation, and cycle counting.',
+        fr: 'Méthode ABC, point de commande, stock de sécurité et rotation FIFO/FEFO.',
+        it: 'Classificazione ABC, punto di riordino, scorta di sicurezza e rotazione FIFO/FEFO.',
+      },
+      keyPoints: {
+        es: ['Reducción de capital inmovilizado sin caer en quiebres.', 'Conteos cíclicos para mantener precisión > 98%.'],
+        en: ['Cutting tied-up cash without stockouts.', 'Cycle counting to sustain >98% accuracy.'],
+        fr: ['Réduire les stocks dormants sans rupture.', 'Inventaires tournants visant >98% d’exactitude.'],
+        it: ['Ridurre capitale immobilizzato evitando rotture stock.', 'Inventari ciclici per accuratezza >98%.'],
+      },
+      exercise: {
+        es: 'Clasifica 6 productos de un inventario en categorías A, B y C.',
+        en: 'Sort 6 sample SKUs into A, B, and C inventory tiers.',
+        fr: 'Classez 6 références en catégories A, B et C.',
+        it: 'Classifica 6 articoli in categorie A, B e C.',
+      },
+    },
+    {
+      number: 6,
+      duration: '5 h',
+      title: {
+        es: 'Negociación con Proveedores y Riesgos',
+        en: 'Supplier Negotiation & Risk Management',
+        fr: 'Négociation Fournisseurs et Risques',
+        it: 'Negoziazione Fornitori e Gestione Rischi',
+      },
+      summary: {
+        es: 'Evaluación de proveedores confiables, acuerdos SLA, respaldo alterno y cobertura ante imprevistos.',
+        en: 'Vetting reliable suppliers, SLA contracts, dual sourcing, and contingency planning.',
+        fr: 'Évaluation des fournisseurs, accords SLA et plans de continuité.',
+        it: 'Selezione fornitori affidabili, contratti SLA e piani di backup.',
+      },
+      keyPoints: {
+        es: ['Criterios de calificación: precio, calidad, plazo y crédito.', 'Diversificación para evitar dependencia de un solo origen.'],
+        en: ['Scoring on price, quality, lead time, and credit.', 'Dual sourcing to reduce single-origin risk.'],
+        fr: ['Critères : prix, qualité, délais et crédit.', 'Diversification des sources d’approvisionnement.'],
+        it: ['Valutazione per prezzo, qualità, tempi e credito.', 'Diversificazione per ridurre la dipendenza.'],
+      },
+      exercise: {
+        es: 'Evalúa 2 proveedores hipotéticos usando una matriz ponderada simple.',
+        en: 'Score 2 sample suppliers using a simple weighted matrix.',
+        fr: 'Comparez 2 fournisseurs avec une grille pondérée simple.',
+        it: 'Valuta 2 fornitori con una griglia ponderata semplice.',
+      },
+    },
+    {
+      number: 7,
+      duration: '6 h',
+      title: {
+        es: 'Trazabilidad Digital y KPI Logísticos',
+        en: 'Digital Traceability & Logistics KPIs',
+        fr: 'Traçabilité Digitale et KPI Logistiques',
+        it: 'Tracciabilità Digitale e KPI Logistici',
+      },
+      summary: {
+        es: 'Monitoreo OTIF, costo logístico por unidad, visibilidad QR y reporte ejecutivo para toma de decisiones.',
+        en: 'Tracking OTIF, freight cost per unit, QR visibility, and executive logistics reporting.',
+        fr: 'Suivi OTIF, coût unitaire, visibilité QR et reporting exécutif.',
+        it: 'Monitoraggio OTIF, costo unitario, visibilità QR e reportistica direzionale.',
+      },
+      keyPoints: {
+        es: ['Medición de entregas completas y a tiempo (OTIF).', 'Uso de códigos de barras y QR para rastreo ágil.'],
+        en: ['Measuring On-Time In-Full (OTIF) reliability.', 'Barcode and QR tracking across checkpoints.'],
+        fr: ['Mesure du taux OTIF (délais et complétude).', 'Suivi agile par codes-barres et QR.'],
+        it: ['Misurazione dell’affidabilità OTIF.', 'Tracciamento rapido con codici a barre e QR.'],
+      },
+      exercise: {
+        es: 'Formula un tablero ejecutivo de 4 indicadores logísticos mensuales.',
+        en: 'Outline a monthly executive dashboard with 4 logistics KPIs.',
+        fr: 'Concevez un tableau de bord mensuel à 4 KPI logistiques.',
+        it: 'Progetta una dashboard mensile con 4 KPI logistici.',
+      },
+    },
+  ],
+};

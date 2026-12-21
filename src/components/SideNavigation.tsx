@@ -22,7 +22,8 @@ import {
   Tag,
   Users,
 } from 'lucide-react';
-import { ENTERPRISE_DIVISIONS, PAID_AUTOMATED_COURSES } from '../data/lykkeCatalog';
+import { LOCALIZED_COURSES, LOCALIZED_DIVISIONS, PORTAL_TEXT } from '../data/localizedCatalog';
+import type { Lang } from '../types/lykke';
 
 export type PortalView =
   | 'home'
@@ -49,6 +50,7 @@ export type PortalView =
   | `division:${string}`;
 
 interface MenuProps {
+  lang: Lang;
   activeView: PortalView;
   onSelect: (view: PortalView, extraParam?: string) => void;
 }
@@ -72,7 +74,8 @@ const DIVISION_ICON_MAP = (id: string) => {
   }
 };
 
-export function LeftMenuPanel({ activeView, onSelect }: MenuProps) {
+export function LeftMenuPanel({ lang, activeView, onSelect }: MenuProps) {
+  const tx = PORTAL_TEXT[lang];
   const [sigOpen, setSigOpen] = useState(true);
   const [autoOpen, setAutoOpen] = useState(true);
 
@@ -86,12 +89,12 @@ export function LeftMenuPanel({ activeView, onSelect }: MenuProps) {
   return (
     <div className="space-y-1 text-xs">
       <p className="mb-2 border-b border-white/10 pb-1.5 px-2 text-[11px] font-bold uppercase tracking-wider text-[#E0A324]">
-        Academia y Formación
+        {tx.leftHeading}
       </p>
 
       <button type="button" onClick={() => onSelect('home')} className={itemCls(activeView === 'home')}>
         <Home className="h-3.5 w-3.5 shrink-0 text-[#E0A324]" />
-        <span>Inicio · Lykke Global</span>
+        <span>{tx.homeLabel}</span>
       </button>
 
       {/* Prominent, highly visible Electronic Signature button with 4 submenus */}
@@ -106,17 +109,17 @@ export function LeftMenuPanel({ activeView, onSelect }: MenuProps) {
         >
           <span className="flex items-center gap-1.5">
             <FileSignature className="h-3.5 w-3.5 shrink-0" />
-            <span>Adquiere tu Firma Electrónica</span>
+            <span>{tx.sigMainBtn}</span>
           </span>
           {sigOpen ? <ChevronDown className="h-3.5 w-3.5 shrink-0" /> : <ChevronRight className="h-3.5 w-3.5 shrink-0" />}
         </button>
         {sigOpen ? (
           <div className="mt-1 space-y-0.5 pl-1.5">
             {[
-              { id: 'tech', label: 'Explicación técnica, respaldo y validez internacional' },
-              { id: 'b2', label: 'Adquirir Firma Electrónica B2' },
-              { id: 'qr', label: 'Adquirir Firma Electrónica con QR' },
-              { id: 'adv', label: 'Adquirir Firma Electrónica Avanzada' },
+              { id: 'tech', label: tx.sigSubTech },
+              { id: 'b2', label: tx.sigSubB2 },
+              { id: 'qr', label: tx.sigSubQr },
+              { id: 'adv', label: tx.sigSubAdv },
             ].map((sub) => (
               <button
                 key={sub.id}
@@ -137,7 +140,7 @@ export function LeftMenuPanel({ activeView, onSelect }: MenuProps) {
         className={itemCls(activeView === 'business-school')}
       >
         <Building2 className="h-3.5 w-3.5 shrink-0 text-[#56C2D1]" />
-        <span>Escuela de Negocios Lykke Global</span>
+        <span>{tx.bizSchool}</span>
       </button>
 
       <button
@@ -146,7 +149,7 @@ export function LeftMenuPanel({ activeView, onSelect }: MenuProps) {
         className={itemCls(activeView === 'language-academy')}
       >
         <Languages className="h-3.5 w-3.5 shrink-0 text-[#56C2D1]" />
-        <span>Academia de Lenguas Lykke Global</span>
+        <span>{tx.langAcademy}</span>
       </button>
 
       <button
@@ -155,7 +158,7 @@ export function LeftMenuPanel({ activeView, onSelect }: MenuProps) {
         className={itemCls(activeView === 'intensive-courses')}
       >
         <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#E0A324]" />
-        <span>Cursos Intensivos y Súper Intensivo</span>
+        <span>{tx.intensive}</span>
       </button>
 
       <button
@@ -164,7 +167,7 @@ export function LeftMenuPanel({ activeView, onSelect }: MenuProps) {
         className={itemCls(activeView === 'equivalency')}
       >
         <Layers className="h-3.5 w-3.5 shrink-0 text-[#56C2D1]" />
-        <span>Adherirse y Equivalencias</span>
+        <span>{tx.equivalency}</span>
       </button>
 
       <button
@@ -173,7 +176,7 @@ export function LeftMenuPanel({ activeView, onSelect }: MenuProps) {
         className={itemCls(activeView === 'finish-education')}
       >
         <GraduationCap className="h-3.5 w-3.5 shrink-0 text-[#E0A324]" />
-        <span>Termina tu Formación y Profesionalización Empresarial</span>
+        <span>{tx.finishEdu}</span>
       </button>
 
       <button
@@ -182,7 +185,7 @@ export function LeftMenuPanel({ activeView, onSelect }: MenuProps) {
         className={itemCls(activeView === 'acquire-credential')}
       >
         <Award className="h-3.5 w-3.5 shrink-0 text-[#E0A324]" />
-        <span>Adquiere tu Credencial</span>
+        <span>{tx.acquireCred}</span>
       </button>
 
       {/* Expandable: Automated PAID Courses ($50 - $100 USD) */}
@@ -195,19 +198,19 @@ export function LeftMenuPanel({ activeView, onSelect }: MenuProps) {
           }}
           className="flex w-full items-center justify-between rounded-sm bg-[#103868] px-2.5 py-2 text-left text-[12px] font-semibold text-white hover:bg-[#154A8A]"
         >
-          <span>Cursos Automatizados (desde $50 / $100)</span>
+          <span>{tx.autoCoursesBtn}</span>
           {autoOpen ? <ChevronDown className="h-3.5 w-3.5 text-[#E0A324]" /> : <ChevronRight className="h-3.5 w-3.5 text-[#E0A324]" />}
         </button>
         {autoOpen ? (
           <div className="ml-3 mt-1 space-y-0.5 border-l border-[#E0A324]/40 pl-2">
-            {PAID_AUTOMATED_COURSES.map((c) => (
+            {LOCALIZED_COURSES.map((c) => (
               <button
                 key={c.id}
                 type="button"
                 onClick={() => onSelect('automated-courses', c.id)}
                 className="flex w-full items-center justify-between gap-1 rounded-sm px-2 py-1 text-left text-[11px] text-sky-100/85 hover:bg-[#0D3463] hover:text-white"
               >
-                <span className="truncate">{c.title}</span>
+                <span className="truncate">{c.title[lang]}</span>
                 <span className="shrink-0 font-mono text-[10px] font-bold text-[#E0A324]">
                   ${c.priceUsd}
                 </span>
@@ -223,7 +226,7 @@ export function LeftMenuPanel({ activeView, onSelect }: MenuProps) {
         className={itemCls(activeView === 'intl-certification')}
       >
         <Globe className="h-3.5 w-3.5 shrink-0 text-[#56C2D1]" />
-        <span>Certificación Internacional</span>
+        <span>{tx.intlCert}</span>
       </button>
 
       <button
@@ -232,18 +235,22 @@ export function LeftMenuPanel({ activeView, onSelect }: MenuProps) {
         className={itemCls(activeView === 'apostille-certification')}
       >
         <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#E0A324]" />
-        <span>Certificación con Homologación y Apostilla</span>
+        <span>{tx.apostilleCert}</span>
       </button>
     </div>
   );
 }
 
-export function RightMenuPanel({ activeView, onSelect }: MenuProps) {
+export function RightMenuPanel({ lang, activeView, onSelect }: MenuProps) {
+  const tx = PORTAL_TEXT[lang];
   const [qualityOpen, setQualityOpen] = useState(true);
   const [langCertOpen, setLangCertOpen] = useState(true);
   const [softwareItOpen, setSoftwareItOpen] = useState(true);
 
-  const nonTechDivisions = ENTERPRISE_DIVISIONS.filter(
+  const softwareDiv = LOCALIZED_DIVISIONS.find((d) => d.id === 'software_project');
+  const allianceDiv = LOCALIZED_DIVISIONS.find((d) => d.id === 'software_alliances');
+  const itDiv = LOCALIZED_DIVISIONS.find((d) => d.id === 'it');
+  const nonTechDivisions = LOCALIZED_DIVISIONS.filter(
     (d) => d.id !== 'software_project' && d.id !== 'software_alliances' && d.id !== 'it'
   );
 
@@ -257,7 +264,7 @@ export function RightMenuPanel({ activeView, onSelect }: MenuProps) {
   return (
     <div className="space-y-1 text-xs">
       <p className="mb-2 border-b border-white/10 pb-1.5 px-2 text-[11px] font-bold uppercase tracking-wider text-[#E0A324]">
-        Divisiones Empresariales
+        {tx.rightHeading}
       </p>
 
       {/* Veritas Quality Board */}
@@ -279,9 +286,9 @@ export function RightMenuPanel({ activeView, onSelect }: MenuProps) {
         {qualityOpen ? (
           <div className="ml-4 mt-0.5 space-y-0.5 border-l border-[#E0A324]/40 pl-2">
             {[
-              { sub: 'buy', label: 'Comprar certificación de calidad' },
-              { sub: 'eval', label: 'Inicia proceso de evaluación' },
-              { sub: 'guide', label: 'Proceso básico internacional' },
+              { sub: 'buy', label: tx.veritasBuy },
+              { sub: 'eval', label: tx.veritasEval },
+              { sub: 'guide', label: tx.veritasGuide },
             ].map((item) => (
               <button
                 key={item.sub}
@@ -319,14 +326,14 @@ export function RightMenuPanel({ activeView, onSelect }: MenuProps) {
               onClick={() => onSelect('veritas-languages')}
               className="block w-full rounded-sm px-2 py-1 text-left text-[11px] text-sky-100/85 hover:bg-[#0D3463] hover:text-white"
             >
-              Sistema Europeo A1–C2 ($150 / $200)
+              {tx.veritasLangEur}
             </button>
             <button
               type="button"
               onClick={() => onSelect('veritas-languages')}
               className="block w-full rounded-sm px-2 py-1 text-left text-[11px] text-sky-100/85 hover:bg-[#0D3463] hover:text-white"
             >
-              Certificado Veritas Inglés Sistem
+              {tx.veritasLangEng}
             </button>
           </div>
         ) : null}
@@ -341,7 +348,7 @@ export function RightMenuPanel({ activeView, onSelect }: MenuProps) {
         >
           <span className="flex items-center gap-2">
             <Cpu className="h-3.5 w-3.5 shrink-0 text-[#56C2D1]" />
-            <span>Software e IT</span>
+            <span>{tx.softwareIt}</span>
           </span>
           {softwareItOpen ? <ChevronDown className="h-3.5 w-3.5 text-[#E0A324]" /> : <ChevronRight className="h-3.5 w-3.5 text-[#E0A324]" />}
         </button>
@@ -352,21 +359,21 @@ export function RightMenuPanel({ activeView, onSelect }: MenuProps) {
               onClick={() => onSelect('division:software_project')}
               className="block w-full rounded-sm px-2 py-1 text-left text-[11px] text-sky-100/85 hover:bg-[#0D3463] hover:text-white"
             >
-              Proyecto Software
+              {softwareDiv?.shortLabel[lang]}
             </button>
             <button
               type="button"
               onClick={() => onSelect('division:software_alliances')}
               className="block w-full rounded-sm px-2 py-1 text-left text-[11px] text-sky-100/85 hover:bg-[#0D3463] hover:text-white"
             >
-              Alianzas de Software
+              {allianceDiv?.shortLabel[lang]}
             </button>
             <button
               type="button"
               onClick={() => onSelect('division:it')}
               className="block w-full rounded-sm px-2 py-1 text-left text-[11px] text-sky-100/85 hover:bg-[#0D3463] hover:text-white"
             >
-              División de IT Lykke Global
+              {itDiv?.shortLabel[lang]}
             </button>
             <button
               type="button"
@@ -377,7 +384,7 @@ export function RightMenuPanel({ activeView, onSelect }: MenuProps) {
                   : 'text-[#E0A324] hover:bg-[#0D3463] hover:text-white'
               }`}
             >
-              Adquirir su Subdominio
+              {tx.subdomainsLabel}
             </button>
           </div>
         ) : null}
@@ -393,7 +400,7 @@ export function RightMenuPanel({ activeView, onSelect }: MenuProps) {
             className={itemCls(activeView === `division:${div.id}`)}
           >
             {DIVISION_ICON_MAP(div.id)}
-            <span>{div.shortLabel}</span>
+            <span>{div.shortLabel[lang]}</span>
           </button>
         ))}
       </div>
@@ -414,7 +421,7 @@ export function RightMenuPanel({ activeView, onSelect }: MenuProps) {
           className={itemCls(activeView === 'verify')}
         >
           <Search className="h-3.5 w-3.5 shrink-0 text-[#56C2D1]" />
-          <span>Verificar Credencial / QR</span>
+          <span>{tx.verifyLabel}</span>
         </button>
 
         <button
@@ -423,7 +430,7 @@ export function RightMenuPanel({ activeView, onSelect }: MenuProps) {
           className={itemCls(activeView === 'payments')}
         >
           <Globe className="h-3.5 w-3.5 shrink-0 text-[#E0A324]" />
-          <span>Pagos Internacionales</span>
+          <span>{tx.paymentsLabel}</span>
         </button>
 
         <button
@@ -432,7 +439,7 @@ export function RightMenuPanel({ activeView, onSelect }: MenuProps) {
           className={itemCls(activeView === 'group-properties')}
         >
           <Building2 className="h-3.5 w-3.5 shrink-0 text-[#56C2D1]" />
-          <span>Portales del Grupo</span>
+          <span>{tx.portalsLabel}</span>
         </button>
 
         <button
@@ -441,7 +448,7 @@ export function RightMenuPanel({ activeView, onSelect }: MenuProps) {
           className={itemCls(activeView === 'legal')}
         >
           <Scale className="h-3.5 w-3.5 shrink-0 text-[#E0A324]" />
-          <span>Marco Legal (New Mexico, EE. UU.)</span>
+          <span>{tx.legalLabel}</span>
         </button>
       </div>
     </div>
