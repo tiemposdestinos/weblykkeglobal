@@ -2,8 +2,8 @@ import type { CertificationRecord, ProjectSubdomain } from '../types/lykke';
 
 export const OFFICIAL_LOGO_URL = '/assets/aistudio/IMG_20261219_100853_fe699804.jpg';
 
-export const LIVE_CAMPUS_URL =
-  'https://ai.studio/apps/2d9ebf67-c92b-4c53-baf9-bada3c6c3958?fullscreenApplet=true';
+export const LIVE_CAMPUS_URL = 'https://campus.lykkeglobalgroup.com';
+export const EDU_PORTAL_URL = 'https://edu.lykkeglobalgroup.com/';
 
 export const ASSET_IMAGES = {
   hero: '/src/assets/images/nm_tech_students_hero_1797790691376.jpg',
@@ -45,7 +45,7 @@ export const INITIAL_PROJECTS: ProjectSubdomain[] = [
   {
     id: 'campus',
     subdomain: 'campus',
-    fullDomain: 'campus.lykkeglobal.com',
+    fullDomain: 'campus.lykkeglobalgroup.com',
     externalUrl: LIVE_CAMPUS_URL,
     name: {
       es: 'Plataforma Educativa Lykke Global Academia',
@@ -104,6 +104,69 @@ export const INITIAL_PROJECTS: ProjectSubdomain[] = [
       it: 'Entra nel Campus',
     },
     createdAt: '2026-01-15',
+  },
+  {
+    id: 'edu',
+    subdomain: 'edu',
+    fullDomain: 'edu.lykkeglobalgroup.com',
+    externalUrl: EDU_PORTAL_URL,
+    name: {
+      es: 'Portal Educativo Oficial (edu.lykkeglobalgroup.com)',
+      en: 'Official Educational Portal (edu.lykkeglobalgroup.com)',
+      fr: 'Portail Éducatif Officiel (edu.lykkeglobalgroup.com)',
+      it: 'Portale Educativo Ufficiale (edu.lykkeglobalgroup.com)',
+    },
+    tagline: {
+      es: 'Acceso académico directo a aulas, programas formativos y recursos institucionales de Lykke Global Group.',
+      en: 'Direct academic access to classrooms, training programs, and Lykke Global Group resources.',
+      fr: 'Accès académique direct aux classes, programmes et ressources de Lykke Global Group.',
+      it: 'Accesso accademico diretto ad aule, programmi formativi e risorse di Lykke Global Group.',
+    },
+    description: {
+      es: 'Subdominio educativo oficial dedicado a la gestión académica, acceso de estudiantes y docentes, programas técnicos y vinculación con instituciones aliadas de Lykke Global Group.',
+      en: 'Official educational subdomain dedicated to academic management, student and faculty access, technical programs, and partner institutions of Lykke Global Group.',
+      fr: 'Sous-domaine éducatif officiel dédié à la gestion académique, aux étudiants, enseignants et institutions partenaires de Lykke Global Group.',
+      it: 'Sottodominio educativo ufficiale dedicato alla gestione accademica, studenti, docenti e istituzioni partner di Lykke Global Group.',
+    },
+    category: 'education',
+    status: 'active',
+    showHoldingAttribution: true,
+    clauseRef: 'Sec. 1.2 (q), (r)',
+    imageUrl: ASSET_IMAGES.hero,
+    isCoreDivision: true,
+    highlights: {
+      es: [
+        'Portal académico oficial bajo https://edu.lykkeglobalgroup.com/',
+        'Acceso integrado para estudiantes, docentes e instituciones aliadas',
+        'Programas de capacitación técnica, empresarial e idiomas',
+        'Respaldo institucional de Lykke Global Group (New Mexico, EE. UU.)',
+      ],
+      en: [
+        'Official academic portal at https://edu.lykkeglobalgroup.com/',
+        'Integrated access for students, faculty, and partner institutions',
+        'Technical, business, and language training programs',
+        'Institutional backing by Lykke Global Group (New Mexico, USA)',
+      ],
+      fr: [
+        'Portail académique officiel sur https://edu.lykkeglobalgroup.com/',
+        'Accès intégré pour étudiants, formateurs et institutions partenaires',
+        'Programmes de formation technique, commerciale et linguistique',
+        'Soutien institutionnel de Lykke Global Group (New Mexico, USA)',
+      ],
+      it: [
+        'Portale accademico ufficiale su https://edu.lykkeglobalgroup.com/',
+        'Accesso integrato per studenti, docenti e istituzioni partner',
+        'Programmi di formazione tecnica, aziendale e linguistica',
+        'Supporto istituzionale di Lykke Global Group (New Mexico, USA)',
+      ],
+    },
+    ctaLabel: {
+      es: 'Ir a edu.lykkeglobalgroup.com',
+      en: 'Go to edu.lykkeglobalgroup.com',
+      fr: 'Ouvrir edu.lykkeglobalgroup.com',
+      it: 'Vai a edu.lykkeglobalgroup.com',
+    },
+    createdAt: '2026-01-20',
   },
   {
     id: 'idiomas',

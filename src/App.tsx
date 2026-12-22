@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import {
   ASSET_IMAGES,
+  EDU_PORTAL_URL,
   INITIAL_PROJECTS,
   LIVE_CAMPUS_URL,
   NM_GALLERY_IMAGES,
@@ -278,6 +279,15 @@ export default function App() {
                   <span>{tx.enterPlatform}</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
+                <a
+                  href={EDU_PORTAL_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-sm border border-[#E0A324]/70 bg-[#082447]/90 px-3.5 py-2.5 text-xs font-semibold text-[#E0A324] hover:bg-[#E0A324] hover:text-[#071B33]"
+                >
+                  <span>edu.lykkeglobalgroup.com</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
                 <button
                   type="button"
                   onClick={() => handleSelectView('automated-courses')}
@@ -285,6 +295,24 @@ export default function App() {
                 >
                   {tx.autoCoursesShort}
                 </button>
+              </div>
+              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-mono text-sky-200/90">
+                <a
+                  href={LIVE_CAMPUS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-[#E0A324]/60 underline-offset-2 hover:text-[#E0A324]"
+                >
+                  https://campus.lykkeglobalgroup.com
+                </a>
+                <a
+                  href={EDU_PORTAL_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-[#56C2D1]/60 underline-offset-2 hover:text-[#56C2D1]"
+                >
+                  https://edu.lykkeglobalgroup.com/
+                </a>
               </div>
             </div>
 
@@ -440,6 +468,35 @@ export default function App() {
     if (activeView.startsWith('division:')) {
       const divId = activeView.replace('division:', '');
       const div = LOCALIZED_DIVISIONS.find((d) => d.id === divId) || LOCALIZED_DIVISIONS[0];
+      const isPlatformLicensing = div.id === 'platform_licensing';
+      const directLinksLabel: Record<Lang, { title: string; campusSub: string; eduSub: string; requestBtn: string }> = {
+        es: {
+          title: 'Acceso directo a la plataforma educativa y subdominio oficial',
+          campusSub: 'Campus y plataforma institucional en vivo',
+          eduSub: 'Subdominio educativo oficial Lykke Global Group',
+          requestBtn: 'Solicitar adquisición / licencia',
+        },
+        en: {
+          title: 'Direct access to the educational platform and official subdomain',
+          campusSub: 'Live institutional campus & platform',
+          eduSub: 'Official Lykke Global Group education subdomain',
+          requestBtn: 'Request license / purchase',
+        },
+        fr: {
+          title: 'Accès direct à la plateforme éducative et au sous-domaine officiel',
+          campusSub: 'Campus et plateforme institutionnelle en direct',
+          eduSub: 'Sous-domaine éducatif officiel Lykke Global Group',
+          requestBtn: 'Demander licence / achat',
+        },
+        it: {
+          title: 'Accesso diretto alla piattaforma educativa e sottodominio ufficiale',
+          campusSub: 'Campus e piattaforma istituzionale live',
+          eduSub: 'Sottodominio educativo ufficiale Lykke Global Group',
+          requestBtn: 'Richiedi licenza / acquisto',
+        },
+      };
+      const dl = directLinksLabel[lang];
+
       return (
         <section className="blue-cobalt-section px-5 py-9 lg:px-8">
           <div className="rounded-sm border border-[#E0A324]/45 bg-[#082447]/95 p-7">
@@ -462,15 +519,78 @@ export default function App() {
                 </li>
               ))}
             </ul>
+
+            {isPlatformLicensing ? (
+              <div className="mt-6 rounded-sm border border-[#56C2D1]/40 bg-[#071F3D] p-4">
+                <p className="text-xs font-semibold text-[#E0A324]">{dl.title}</p>
+                <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                  <a
+                    href={LIVE_CAMPUS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between gap-2 rounded-sm border border-[#E0A324]/60 bg-[#0B315E] px-3.5 py-2.5 text-left transition-colors hover:bg-[#E0A324] hover:text-[#071B33] group"
+                  >
+                    <span className="min-w-0">
+                      <span className="block truncate font-mono text-xs font-bold text-[#E0A324] group-hover:text-[#071B33]">
+                        https://campus.lykkeglobalgroup.com
+                      </span>
+                      <span className="block text-[11px] text-sky-200/85 group-hover:text-[#071B33]/85">
+                        {dl.campusSub}
+                      </span>
+                    </span>
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[#E0A324] group-hover:text-[#071B33]" />
+                  </a>
+                  <a
+                    href={EDU_PORTAL_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between gap-2 rounded-sm border border-[#56C2D1]/60 bg-[#0B315E] px-3.5 py-2.5 text-left transition-colors hover:bg-[#56C2D1] hover:text-[#071B33] group"
+                  >
+                    <span className="min-w-0">
+                      <span className="block truncate font-mono text-xs font-bold text-[#56C2D1] group-hover:text-[#071B33]">
+                        https://edu.lykkeglobalgroup.com/
+                      </span>
+                      <span className="block text-[11px] text-sky-200/85 group-hover:text-[#071B33]/85">
+                        {dl.eduSub}
+                      </span>
+                    </span>
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[#56C2D1] group-hover:text-[#071B33]" />
+                  </a>
+                </div>
+              </div>
+            ) : null}
+
             <div className="mt-7 flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={() => openContact(div.title[lang], div.primaryAction[lang])}
-                className="inline-flex items-center gap-2 rounded-sm bg-[#E0A324] px-5 py-2.5 text-xs font-bold text-[#071B33] hover:bg-[#ebb642]"
-              >
-                <ShoppingCart className="h-4 w-4" />
-                <span>{div.primaryAction[lang]}</span>
-              </button>
+              {isPlatformLicensing ? (
+                <>
+                  <a
+                    href={LIVE_CAMPUS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-sm bg-[#E0A324] px-5 py-2.5 text-xs font-bold text-[#071B33] hover:bg-[#ebb642]"
+                  >
+                    <span>campus.lykkeglobalgroup.com</span>
+                    <ArrowUpRight className="h-4 w-4" />
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => openContact(div.title[lang], div.primaryAction[lang])}
+                    className="inline-flex items-center gap-2 rounded-sm border border-[#E0A324] px-5 py-2.5 text-xs font-semibold text-[#E0A324] hover:bg-[#E0A324] hover:text-[#071B33]"
+                  >
+                    <ShoppingCart className="h-4 w-4" />
+                    <span>{dl.requestBtn}</span>
+                  </button>
+                </>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => openContact(div.title[lang], div.primaryAction[lang])}
+                  className="inline-flex items-center gap-2 rounded-sm bg-[#E0A324] px-5 py-2.5 text-xs font-bold text-[#071B33] hover:bg-[#ebb642]"
+                >
+                  <ShoppingCart className="h-4 w-4" />
+                  <span>{div.primaryAction[lang]}</span>
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => openContact(div.title[lang], div.secondaryAction[lang])}
@@ -814,15 +934,28 @@ export default function App() {
                   </h2>
                   <p className="mt-1.5 text-xs text-sky-100/80">{project.tagline[lang]}</p>
                 </div>
-                <div className="mt-4 flex items-center justify-between">
-                  <button
-                    type="button"
-                    onClick={() => setActiveSubsiteId(project.id)}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#E0A324] hover:text-white"
-                  >
-                    <span>{vx.openPortal}</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </button>
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setActiveSubsiteId(project.id)}
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#E0A324] hover:text-white"
+                    >
+                      <span>{vx.openPortal}</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </button>
+                    {project.externalUrl ? (
+                      <a
+                        href={project.externalUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#56C2D1] hover:text-white"
+                      >
+                        <span>{project.fullDomain}</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </a>
+                    ) : null}
+                  </div>
                   {project.id.startsWith('custom-') ? (
                     <button
                       type="button"
@@ -1022,12 +1155,32 @@ export default function App() {
                   Lykke Global Studio Professional Training &amp; Services Group LLC
                 </p>
                 <p className="text-[11px] text-sky-200/75">{tx.footerRights}</p>
-                <a
-                  href={`mailto:${ADMIN_EMAIL}`}
-                  className="mt-1 inline-block font-mono text-xs font-medium text-[#56C2D1] hover:text-[#E0A324] transition-colors"
-                >
-                  {ADMIN_EMAIL}
-                </a>
+                <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+                  <a
+                    href={`mailto:${ADMIN_EMAIL}`}
+                    className="font-mono font-medium text-[#56C2D1] hover:text-[#E0A324] transition-colors"
+                  >
+                    {ADMIN_EMAIL}
+                  </a>
+                  <a
+                    href={LIVE_CAMPUS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-mono text-[11px] text-[#E0A324] hover:text-white transition-colors"
+                  >
+                    <span>campus.lykkeglobalgroup.com</span>
+                    <ArrowUpRight className="h-3 w-3" />
+                  </a>
+                  <a
+                    href={EDU_PORTAL_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-mono text-[11px] text-[#56C2D1] hover:text-white transition-colors"
+                  >
+                    <span>edu.lykkeglobalgroup.com</span>
+                    <ArrowUpRight className="h-3 w-3" />
+                  </a>
+                </div>
               </div>
             </div>
 

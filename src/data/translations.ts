@@ -194,7 +194,7 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
       lead: 'Tres modalidades complementarias dentro de nuestra propia plataforma educativa para impulsar perfiles operativos, técnicos, comerciales y ejecutivos.',
       broadDescription:
         'Brindamos capacitación especializada en diversas áreas del desarrollo profesional, la gestión comercial, la tecnología y los oficios modernos. A través de metodologías prácticas, otorgamos certificados de competencias que respaldan el conocimiento técnico y la capacidad de ejecución en el entorno laboral. Credenciales con respaldo internacional, opción a título homologado y opción con apostilla, válida a nivel mundial. Es tu oportunidad para que con nosotros alcances el éxito y emprendas el camino al crecimiento económico y humano.',
-      enterCampus: 'Ingresar a campus.lykkeglobal.com',
+      enterCampus: 'Ingresar a campus.lykkeglobalgroup.com',
       languageLinkTitle: 'Academia Internacional de Lenguas',
       languageLinkBody:
         'Un subdominio independiente dedicado al dominio profesional del español, inglés, francés e italiano para comercio, industria y liderazgo ejecutivo.',
@@ -514,7 +514,7 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
       lead: 'Three complementary modalities inside our own learning platform designed for operational, technical, commercial, and executive talent.',
       broadDescription:
         'We deliver specialized training across professional development, commercial management, technology, and modern trades. Through practical methodologies, we issue competency certificates validating technical knowledge and workplace execution. Internationally backed credentials with homologated title and apostille options valid worldwide—an actionable path toward economic and human growth.',
-      enterCampus: 'Enter campus.lykkeglobal.com',
+      enterCampus: 'Enter campus.lykkeglobalgroup.com',
       languageLinkTitle: 'International Language Academy',
       languageLinkBody:
         'An independent subdomain dedicated to executive and commercial mastery of Spanish, English, French, and Italian for trade, industry, and leadership.',
@@ -818,7 +818,7 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
       lead: 'Trois modalités complémentaires pour former des profils opérationnels, techniques, commerciaux et exécutifs.',
       broadDescription:
         'Nous assurons une formation spécialisée en développement professionnel, gestion commerciale, technologie et métiers modernes. Grâce à des méthodologies pratiques, nous délivrons des certificats de compétences attestant la capacité d’exécution réelle, avec option de titre homologué et d’apostille reconnue à l’échelle mondiale.',
-      enterCampus: 'Accéder à campus.lykkeglobal.com',
+      enterCampus: 'Accéder à campus.lykkeglobalgroup.com',
       languageLinkTitle: 'Académie Internationale de Langues',
       languageLinkBody:
         'Sous-domaine dédié à la maîtrise exécutive et technique de l’espagnol, de l’anglais, du français et de l’italien pour le commerce et l’industrie.',
@@ -1016,7 +1016,7 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
       lead: 'Tre modalità complementari nella nostra piattaforma per ruoli operativi, tecnici, commerciali ed esecutivi.',
       broadDescription:
         'Offriamo formazione specializzata nello sviluppo professionale, gestione commerciale, tecnologia e mestieri moderni. Attraverso metodologie pratiche rilasciamo certificati di competenza con supporto internazionale, opzione di titolo omologato e apostilla valida a livello mondiale.',
-      enterCampus: 'Accedi a campus.lykkeglobal.com',
+      enterCampus: 'Accedi a campus.lykkeglobalgroup.com',
       languageLinkTitle: 'Accademia Internazionale di Lingue',
       languageLinkBody:
         'Un sottodominio indipendente dedicato allo spagnolo, inglese, francese e italiano per commercio, industria e leadership.',

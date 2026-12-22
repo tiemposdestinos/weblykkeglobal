@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import {
+  ArrowUpRight,
   Award,
   BookOpen,
   Briefcase,
@@ -22,6 +23,7 @@ import {
   Tag,
   Users,
 } from 'lucide-react';
+import { EDU_PORTAL_URL, LIVE_CAMPUS_URL } from '../data/initialProjects';
 import { LOCALIZED_COURSES, LOCALIZED_DIVISIONS, PORTAL_TEXT } from '../data/localizedCatalog';
 import type { Lang } from '../types/lykke';
 
@@ -96,6 +98,27 @@ export function LeftMenuPanel({ lang, activeView, onSelect }: MenuProps) {
         <Home className="h-3.5 w-3.5 shrink-0 text-[#E0A324]" />
         <span>{tx.homeLabel}</span>
       </button>
+
+      <div className="space-y-1 pt-0.5">
+        <a
+          href={LIVE_CAMPUS_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex w-full items-center justify-between gap-2 rounded-sm bg-[#E0A324] px-2.5 py-2 text-left text-[11px] font-bold text-[#071B33] hover:bg-[#ebb642]"
+        >
+          <span className="truncate">campus.lykkeglobalgroup.com</span>
+          <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
+        </a>
+        <a
+          href={EDU_PORTAL_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex w-full items-center justify-between gap-2 rounded-sm border border-[#56C2D1]/60 bg-[#0B305C] px-2.5 py-1.5 text-left text-[11px] font-semibold text-[#56C2D1] hover:bg-[#56C2D1] hover:text-[#071B33]"
+        >
+          <span className="truncate">edu.lykkeglobalgroup.com</span>
+          <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
+        </a>
+      </div>
 
       {/* Prominent, highly visible Electronic Signature button with 4 submenus */}
       <div className="my-1.5 rounded-sm border border-[#E0A324]/60 bg-[#0B305C] p-1">
@@ -392,17 +415,39 @@ export function RightMenuPanel({ lang, activeView, onSelect }: MenuProps) {
 
       {/* Remaining Enterprise Divisions */}
       <div className="my-2 border-t border-white/10 pt-2 space-y-0.5">
-        {nonTechDivisions.map((div) => (
-          <button
-            key={div.id}
-            type="button"
-            onClick={() => onSelect(`division:${div.id}`)}
-            className={itemCls(activeView === `division:${div.id}`)}
-          >
-            {DIVISION_ICON_MAP(div.id)}
-            <span>{div.shortLabel[lang]}</span>
-          </button>
-        ))}
+        {nonTechDivisions.map((div) =>
+          div.id === 'platform_licensing' ? (
+            <div key={div.id} className="space-y-0.5 rounded-sm border border-[#E0A324]/35 bg-[#0A2B52] p-1">
+              <button
+                type="button"
+                onClick={() => onSelect(`division:${div.id}`)}
+                className={itemCls(activeView === `division:${div.id}`)}
+              >
+                {DIVISION_ICON_MAP(div.id)}
+                <span>{div.shortLabel[lang]}</span>
+              </button>
+              <a
+                href={LIVE_CAMPUS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex w-full items-center justify-between rounded-sm bg-[#E0A324] px-2 py-1 text-[10px] font-bold text-[#071B33] hover:bg-[#ebb642]"
+              >
+                <span className="truncate">campus.lykkeglobalgroup.com</span>
+                <ArrowUpRight className="h-3 w-3 shrink-0" />
+              </a>
+            </div>
+          ) : (
+            <button
+              key={div.id}
+              type="button"
+              onClick={() => onSelect(`division:${div.id}`)}
+              className={itemCls(activeView === `division:${div.id}`)}
+            >
+              {DIVISION_ICON_MAP(div.id)}
+              <span>{div.shortLabel[lang]}</span>
+            </button>
+          )
+        )}
       </div>
 
       <div className="my-2 border-t border-white/10 pt-2 space-y-0.5">

@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowUpRight, CheckCircle2, Globe, ShieldCheck } from 'lucide-react';
-import { OFFICIAL_LOGO_URL } from '../data/initialProjects';
+import { EDU_PORTAL_URL, OFFICIAL_LOGO_URL } from '../data/initialProjects';
 import type { Lang, ProjectSubdomain } from '../types/lykke';
 import { ImageFrame } from './ImageFrame';
 import { CertificationSeal } from './CertificationSeal';
@@ -239,6 +239,17 @@ export function SubdomainPreview({
                     </p>
                   </div>
                 ) : null}
+                {project.id === 'campus' ? (
+                  <a
+                    href={EDU_PORTAL_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-sm border border-[#56C2D1] px-5 py-3 text-sm font-semibold text-[#56C2D1] hover:bg-[#56C2D1] hover:text-[#071B33]"
+                  >
+                    <span>edu.lykkeglobalgroup.com</span>
+                    <ArrowUpRight className="h-4 w-4" />
+                  </a>
+                ) : null}
                 {project.externalUrl ? (
                   <a
                     href={project.externalUrl}
@@ -246,7 +257,7 @@ export function SubdomainPreview({
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-sm bg-[#E0A324] px-5 py-3 text-sm font-semibold text-[#071B33] hover:bg-[#ebb642]"
                   >
-                    <span>{L.openExternal}</span>
+                    <span>{project.fullDomain}</span>
                     <ArrowUpRight className="h-4 w-4" />
                   </a>
                 ) : null}

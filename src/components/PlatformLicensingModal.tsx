@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, Check, X } from 'lucide-react';
-import { LIVE_CAMPUS_URL, OFFICIAL_LOGO_URL } from '../data/initialProjects';
+import { EDU_PORTAL_URL, LIVE_CAMPUS_URL, OFFICIAL_LOGO_URL } from '../data/initialProjects';
 import type { Lang } from '../types/lykke';
 
 export interface PlatformLicenseRequest {
@@ -30,7 +30,8 @@ const COPY = {
       'Adhiérete con nuestros proyectos educativos o adquiere una licencia y subdominio institucional para tu propia institución u empresa.',
     tabJoin: 'Adherirse a nuestros proyectos',
     tabLicense: 'Adquirir su dominio y licencia',
-    liveBtn: 'Abrir Plataforma Educativa en Vivo',
+    liveBtn: 'Abrir campus.lykkeglobalgroup.com',
+    eduBtn: 'Abrir edu.lykkeglobalgroup.com',
     plans: [
       {
         id: 'monthly',
@@ -73,7 +74,8 @@ const COPY = {
       'Join our own educational projects or acquire a dedicated platform license and subdomain for your school, academy, or company.',
     tabJoin: 'Join our educational projects',
     tabLicense: 'Acquire your domain & license',
-    liveBtn: 'Launch Live Educational Platform',
+    liveBtn: 'Open campus.lykkeglobalgroup.com',
+    eduBtn: 'Open edu.lykkeglobalgroup.com',
     plans: [
       {
         id: 'monthly',
@@ -115,7 +117,8 @@ const COPY = {
     subtitle: 'Rejoignez nos projets éducatifs ou acquérez une licence et un sous-domaine pour votre institution.',
     tabJoin: 'Rejoindre nos projets',
     tabLicense: 'Acquérir votre sous-domaine',
-    liveBtn: 'Ouvrir la Plateforme en Direct',
+    liveBtn: 'Ouvrir campus.lykkeglobalgroup.com',
+    eduBtn: 'Ouvrir edu.lykkeglobalgroup.com',
     plans: [
       { id: 'monthly', name: 'Plan Mensuel', price: '$190 USD / mois', desc: 'Sous-domaine dédié et jusqu’à 250 apprenants.' },
       { id: 'annual', name: 'Licence Annuelle', price: '$1,850 USD / an', desc: 'Marque blanche, certificats QR et 1 500 apprenants.' },
@@ -137,7 +140,8 @@ const COPY = {
     subtitle: 'Aderisci ai nostri progetti formativi oppure acquisisci una licenza e un sottodominio istituzionale.',
     tabJoin: 'Aderisci ai nostri progetti',
     tabLicense: 'Acquisisci il sottodominio',
-    liveBtn: 'Apri la Piattaforma Live',
+    liveBtn: 'Apri campus.lykkeglobalgroup.com',
+    eduBtn: 'Apri edu.lykkeglobalgroup.com',
     plans: [
       { id: 'monthly', name: 'Piano Mensile', price: '$190 USD / mese', desc: 'Sottodominio dedicato e fino a 250 studenti.' },
       { id: 'annual', name: 'Licenza Annuale', price: '$1,850 USD / anno', desc: 'White-label, certificati QR e 1.500 studenti.' },
@@ -267,15 +271,26 @@ export function PlatformLicensingModal({
               </button>
             </div>
 
-            <a
-              href={LIVE_CAMPUS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-sm border border-[#0B7C8C] px-3.5 py-1.5 text-xs font-semibold text-[#0B7C8C] hover:bg-[#0B7C8C] hover:text-white transition-colors"
-            >
-              <span>{c.liveBtn}</span>
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
+            <div className="flex flex-wrap items-center gap-2">
+              <a
+                href={LIVE_CAMPUS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-sm bg-[#E0A324] px-3.5 py-1.5 text-xs font-bold text-[#071B33] hover:bg-[#ebb642] transition-colors"
+              >
+                <span>{c.liveBtn}</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+              <a
+                href={EDU_PORTAL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-sm border border-[#0B7C8C] px-3.5 py-1.5 text-xs font-semibold text-[#0B7C8C] hover:bg-[#0B7C8C] hover:text-white transition-colors"
+              >
+                <span>{c.eduBtn}</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
           </div>
 
           {submitted ? (
@@ -292,9 +307,18 @@ export function PlatformLicensingModal({
                   href={LIVE_CAMPUS_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-sm bg-[#0B4F7A] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#0B7C8C]"
+                  className="inline-flex items-center gap-1.5 rounded-sm bg-[#E0A324] px-5 py-2.5 text-sm font-bold text-[#071B33] hover:bg-[#ebb642]"
                 >
                   <span>{c.liveBtn}</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+                <a
+                  href={EDU_PORTAL_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-sm bg-[#0B4F7A] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#0B7C8C]"
+                >
+                  <span>{c.eduBtn}</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
                 <button
